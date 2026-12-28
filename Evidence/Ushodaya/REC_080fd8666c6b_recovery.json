@@ -1,0 +1,14 @@
+{
+  "run_id": "REC_080fd8666c6b",
+  "start_time": "2026-12-28T08:35:14.278740+00:00",
+  "end_time": "2026-12-28T08:35:14.395627+00:00",
+  "status": "FAILED",
+  "source": "orders",
+  "input_count": 25000,
+  "output_count": 0,
+  "rejected_count": 0,
+  "new_records": 0,
+  "net_sales": "",
+  "duration_seconds": 0.1168,
+  "error_summary": "Simulated failure after raw landing and before output generation"
+}

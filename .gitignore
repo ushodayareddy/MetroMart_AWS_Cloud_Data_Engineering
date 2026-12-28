@@ -241,3 +241,4 @@ derby.log
 data/raw/source=*/
 checkpoints/*.db
 checkpoints/*.db-*
+outputs/recovery_test/

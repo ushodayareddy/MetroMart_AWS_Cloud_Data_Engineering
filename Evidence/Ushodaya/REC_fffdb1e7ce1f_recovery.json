@@ -1,0 +1,14 @@
+{
+  "run_id": "REC_fffdb1e7ce1f",
+  "start_time": "2026-12-28T08:38:39.302678+00:00",
+  "end_time": "2026-12-28T08:38:39.398465+00:00",
+  "status": "SKIPPED",
+  "source": "orders",
+  "input_count": 25000,
+  "output_count": 25000,
+  "rejected_count": 0,
+  "new_records": 0,
+  "net_sales": "96214869.00",
+  "duration_seconds": 0.0957,
+  "error_summary": ""
+}
