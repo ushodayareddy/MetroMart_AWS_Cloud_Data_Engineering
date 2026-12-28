@@ -1,6 +1,6 @@
 # Shreya • execution evidence
 
-Numbered excerpts use the matching PNG filename. Tables show selected columns or rows. Dashboard screenshots show the running local app. All results are previews.
+Numbered excerpts use the matching PNG filename. Tables show selected columns or rows. Dashboard screenshots show the running local app. Files beginning with curated- use a local replay of Jyosthna’s published code with the team’s final quality, monitoring and execution exports. Earlier retail captures use the preview. Screens 15 and 17 reflect the 26-test run.
 
 | Image | Subject | Source |
 |---|---|---|
@@ -30,3 +30,7 @@ Numbered excerpts use the matching PNG filename. Tables show selected columns or
 | sales.png | Live dashboard, sales | Streamlit preview |
 | sql | Reconcile at order level | sql/analytics_queries.sql |
 | stock.png | Live dashboard, stock | Streamlit preview |
+| [curated-10-overview.png](curated-10-overview.png) | Overview | Curated local replay |
+| [curated-11-filter.png](curated-11-filter.png) | Filter | Curated local replay |
+| [curated-16-operations.png](curated-16-operations.png) | Operations | Curated local replay |
+| [curated-payments.png](curated-payments.png) | Payments | Curated local replay |
