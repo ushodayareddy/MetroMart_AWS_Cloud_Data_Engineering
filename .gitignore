@@ -242,3 +242,4 @@ data/raw/source=*/
 checkpoints/*.db
 checkpoints/*.db-*
 outputs/recovery_test/
+outputs/disaster_recovery/
