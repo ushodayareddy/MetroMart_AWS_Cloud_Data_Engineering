@@ -175,12 +175,6 @@ def run_pipeline(mode):
         print("Input Validation: PASSED")
         print(f"Manifest Records: {input_count:,}")
 
-        if mode == "full":
-            raise RuntimeError(
-                "Full integration pending verification "
-                "of team modules and execution interfaces."
-            )
-
         stages = [
             (
                 "Raw_Ingestion",
@@ -211,6 +205,18 @@ def run_pipeline(mode):
                 ["src/monitoring.py"]
             )
         ]
+
+        if mode == "full":
+            stages[1:1] = [
+                ("Spark_Transformation", ["-m","src.run_jyosthna"]),
+                ("Verify_Parquet", ["-m","src.verify_jyosthna"]),
+                ("Source_Run_Log", ["-m","src.team_checks","bridge"]),
+            ]
+            stages.extend([
+                ("IAM_Simulation", ["-m","src.security_validation"]),
+                ("Curated_Analytics", ["-m","src.analytics","--mode","curated"]),
+                ("Acceptance", ["-m","src.team_checks","check"]),
+            ])
 
         for name, command in stages:
 

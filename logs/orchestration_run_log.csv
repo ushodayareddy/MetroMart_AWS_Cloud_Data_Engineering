@@ -1,2 +1,4 @@
 run_id,mode,start_time,end_time,input_count,stages_executed,successful_stages,failed_stages,duration_seconds,status,error_summary
 PIPE_0a2c509165f3,core,2026-12-28T09:08:15.798818+00:00,2026-12-28T09:08:17.334353+00:00,88000,7,7,0,1.5352,SUCCESS,
+PIPE_f84e3e6a662f,full,2026-12-28T09:49:08.333443+00:00,2026-12-28T09:49:29.430606+00:00,88000,13,13,0,21.0967,SUCCESS,
+PIPE_3fc6f6cb5fdc,full,2026-12-28T09:50:08.318991+00:00,2026-12-28T09:50:30.246881+00:00,88000,13,13,0,21.9277,SUCCESS,

@@ -217,7 +217,7 @@ print("-" * 72)
 
 if quality_file.exists():
 
-    quality = pd.read_csv(quality_file)
+    quality = pd.read_csv(quality_file).rename(columns={"source_rows":"input_count","rejected":"rejected_count"})
 
     required = {"input_count", "rejected_count"}
 

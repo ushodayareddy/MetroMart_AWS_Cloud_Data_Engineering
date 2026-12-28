@@ -1,0 +1,31 @@
+{
+  "run_id": "INC_69988797a477",
+  "batch": "2",
+  "previous_checkpoint": 3000,
+  "current_checkpoint": 6000,
+  "events_scanned": 3000,
+  "new_events": 3000,
+  "duplicates_skipped": 0,
+  "late_events_processed": 2,
+  "late_event_ids": [
+    "S3000",
+    "S5000"
+  ],
+  "deferred_events": 0,
+  "total_unique_events": 6000,
+  "total_late_events": 2,
+  "watermark": "2026-12-22T16:24:45+00:00",
+  "affected_hours": [
+    "2026-12-22T06:00:00+00:00",
+    "2026-12-22T08:00:00+00:00",
+    "2026-12-22T09:00:00+00:00",
+    "2026-12-22T10:00:00+00:00",
+    "2026-12-22T11:00:00+00:00",
+    "2026-12-22T12:00:00+00:00",
+    "2026-12-22T13:00:00+00:00",
+    "2026-12-22T14:00:00+00:00",
+    "2026-12-22T15:00:00+00:00",
+    "2026-12-22T16:00:00+00:00"
+  ],
+  "hourly_reconciliation": "PASSED"
+}

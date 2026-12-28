@@ -1,14 +1,14 @@
 case,utc,role,action,resource,expected,actual,control,result
-E01,2026-12-28T08:49:57.280232+00:00,analytics,s3:PutObject,arn:aws:s3:::metromart-day07-example/data/raw/source=orders/probe.csv,ACCESS DENIED,ACCESS DENIED,ProtectLake,PASS
-E02,2026-12-28T08:49:57.280511+00:00,ingestion,s3:PutObject,arn:aws:s3:::metromart-day07-example/data/raw/source=orders/input.csv,ALLOW,ALLOW,LandOnly,PASS
-E03,2026-12-28T08:49:57.280553+00:00,ingestion,s3:PutObject,arn:aws:s3:::metromart-day07-example/data/curated/orders/x,ACCESS DENIED,ACCESS DENIED,ImplicitDeny,PASS
-E04,2026-12-28T08:49:57.280588+00:00,ingestion,s3:GetObject,arn:aws:s3:::metromart-day07-example/data/raw/x,ACCESS DENIED,ACCESS DENIED,ImplicitDeny,PASS
-E05,2026-12-28T08:49:57.280699+00:00,transformation,s3:GetObject,arn:aws:s3:::metromart-day07-example/data/raw/x,ALLOW,ALLOW,ReadLanding,PASS
-E06,2026-12-28T08:49:57.280812+00:00,transformation,s3:PutObject,arn:aws:s3:::metromart-day07-example/data/curated/orders/x,ALLOW,ALLOW,Publish,PASS
-E07,2026-12-28T08:49:57.280923+00:00,transformation,s3:PutObject,arn:aws:s3:::metromart-day07-example/data/quarantine/x,ALLOW,ALLOW,Publish,PASS
-E08,2026-12-28T08:49:57.281671+00:00,analytics,s3:GetObject,arn:aws:s3:::metromart-day07-example/data/curated/approved/orders/x,ALLOW,ALLOW,ReadApproved,PASS
-E09,2026-12-28T08:49:57.281744+00:00,analytics,s3:DeleteObject,arn:aws:s3:::metromart-day07-example/data/curated/approved/orders/x,ACCESS DENIED,ACCESS DENIED,ProtectLake,PASS
-E10,2026-12-28T08:49:57.281797+00:00,analytics,s3:GetObject,arn:aws:s3:::metromart-day07-example/data/curated/customers/x,ACCESS DENIED,ACCESS DENIED,PrivateZones,PASS
-E11,2026-12-28T08:49:57.281842+00:00,analytics,s3:GetObject,arn:aws:s3:::metromart-day07-example/data/raw/x,ACCESS DENIED,ACCESS DENIED,PrivateZones,PASS
-E12,2026-12-28T08:49:57.281885+00:00,analytics,s3:GetObject,arn:aws:s3:::metromart-day07-example/data/quarantine/x,ACCESS DENIED,ACCESS DENIED,PrivateZones,PASS
-E13,2026-12-28T08:49:57.282022+00:00,analytics,s3:GetObject,arn:aws:s3:::metromart-day07-example/data/curated/approved/customers/x,ALLOW,ALLOW,ReadApproved,PASS
+E01,2026-12-28T09:50:29.641086+00:00,analytics,s3:PutObject,arn:aws:s3:::metromart-day07-example/data/raw/source=orders/probe.csv,ACCESS DENIED,ACCESS DENIED,ProtectLake,PASS
+E02,2026-12-28T09:50:29.641527+00:00,ingestion,s3:PutObject,arn:aws:s3:::metromart-day07-example/data/raw/source=orders/input.csv,ALLOW,ALLOW,LandOnly,PASS
+E03,2026-12-28T09:50:29.641579+00:00,ingestion,s3:PutObject,arn:aws:s3:::metromart-day07-example/data/curated/orders/x,ACCESS DENIED,ACCESS DENIED,ImplicitDeny,PASS
+E04,2026-12-28T09:50:29.641614+00:00,ingestion,s3:GetObject,arn:aws:s3:::metromart-day07-example/data/raw/x,ACCESS DENIED,ACCESS DENIED,ImplicitDeny,PASS
+E05,2026-12-28T09:50:29.642976+00:00,transformation,s3:GetObject,arn:aws:s3:::metromart-day07-example/data/raw/x,ALLOW,ALLOW,ReadLanding,PASS
+E06,2026-12-28T09:50:29.643084+00:00,transformation,s3:PutObject,arn:aws:s3:::metromart-day07-example/data/curated/orders/x,ALLOW,ALLOW,Publish,PASS
+E07,2026-12-28T09:50:29.643193+00:00,transformation,s3:PutObject,arn:aws:s3:::metromart-day07-example/data/quarantine/x,ALLOW,ALLOW,Publish,PASS
+E08,2026-12-28T09:50:29.643850+00:00,analytics,s3:GetObject,arn:aws:s3:::metromart-day07-example/data/curated/approved/orders/x,ALLOW,ALLOW,ReadApproved,PASS
+E09,2026-12-28T09:50:29.643897+00:00,analytics,s3:DeleteObject,arn:aws:s3:::metromart-day07-example/data/curated/approved/orders/x,ACCESS DENIED,ACCESS DENIED,ProtectLake,PASS
+E10,2026-12-28T09:50:29.643935+00:00,analytics,s3:GetObject,arn:aws:s3:::metromart-day07-example/data/curated/customers/x,ACCESS DENIED,ACCESS DENIED,PrivateZones,PASS
+E11,2026-12-28T09:50:29.643971+00:00,analytics,s3:GetObject,arn:aws:s3:::metromart-day07-example/data/raw/x,ACCESS DENIED,ACCESS DENIED,PrivateZones,PASS
+E12,2026-12-28T09:50:29.644005+00:00,analytics,s3:GetObject,arn:aws:s3:::metromart-day07-example/data/quarantine/x,ACCESS DENIED,ACCESS DENIED,PrivateZones,PASS
+E13,2026-12-28T09:50:29.644126+00:00,analytics,s3:GetObject,arn:aws:s3:::metromart-day07-example/data/curated/approved/customers/x,ALLOW,ALLOW,ReadApproved,PASS

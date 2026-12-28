@@ -2,7 +2,7 @@
   "project": "MetroMart",
   "environment": "LOCAL_AWS_SIMULATION",
   "region": "ap-south-1",
-  "bucket_name": "metromart-data-lake-example",
+  "bucket_name": "metromart-day07-example",
   "versioning": {
     "Status": "Enabled"
   },
@@ -29,7 +29,7 @@
         "ID": "RawDataRetention",
         "Status": "Enabled",
         "Filter": {
-          "Prefix": "raw/"
+          "Prefix": "data/raw/"
         },
         "Transitions": [
           {
@@ -52,7 +52,7 @@
         "ID": "QuarantineRetention",
         "Status": "Enabled",
         "Filter": {
-          "Prefix": "quarantine/"
+          "Prefix": "data/quarantine/"
         },
         "Expiration": {
           "Days": 90
@@ -65,7 +65,7 @@
         "ID": "CuratedRetention",
         "Status": "Enabled",
         "Filter": {
-          "Prefix": "curated/"
+          "Prefix": "data/curated/"
         },
         "Expiration": {
           "Days": 730

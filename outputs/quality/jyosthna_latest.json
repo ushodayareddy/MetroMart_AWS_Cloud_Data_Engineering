@@ -1,0 +1,238 @@
+{
+  "run_id": "20261228T095008-37236c1d",
+  "started": "2026-12-28T09:50:08.610761+00:00",
+  "ended": "2026-12-28T09:50:25.835641+00:00",
+  "status": "PASS",
+  "execution_mode": "LOCAL_AWS_EQUIVALENT",
+  "quality": [
+    {
+      "dataset": "customers",
+      "source_rows": 5000,
+      "batch_rows": 5000,
+      "stream_payload_rows": 0,
+      "accepted": 5000,
+      "rejected": 0,
+      "duplicate_rows": 0,
+      "rejection_pct": 0.0,
+      "schema_status": "PASS",
+      "max_event_time_utc": null
+    },
+    {
+      "dataset": "orders",
+      "source_rows": 28000,
+      "batch_rows": 25000,
+      "stream_payload_rows": 3000,
+      "accepted": 28000,
+      "rejected": 0,
+      "duplicate_rows": 0,
+      "rejection_pct": 0.0,
+      "schema_status": "PASS",
+      "max_event_time_utc": "2026-12-22T16:39:35Z"
+    },
+    {
+      "dataset": "payments",
+      "source_rows": 27000,
+      "batch_rows": 24000,
+      "stream_payload_rows": 3000,
+      "accepted": 27000,
+      "rejected": 0,
+      "duplicate_rows": 0,
+      "rejection_pct": 0.0,
+      "schema_status": "PASS",
+      "max_event_time_utc": "2026-12-22T16:39:45Z"
+    },
+    {
+      "dataset": "inventory_events",
+      "source_rows": 8000,
+      "batch_rows": 8000,
+      "stream_payload_rows": 0,
+      "accepted": 8000,
+      "rejected": 0,
+      "duplicate_rows": 0,
+      "rejection_pct": 0.0,
+      "schema_status": "PASS",
+      "max_event_time_utc": "2026-12-20T23:59:14Z"
+    },
+    {
+      "dataset": "delivery_events",
+      "source_rows": 20000,
+      "batch_rows": 20000,
+      "stream_payload_rows": 0,
+      "accepted": 20000,
+      "rejected": 0,
+      "duplicate_rows": 0,
+      "rejection_pct": 0.0,
+      "schema_status": "PASS",
+      "max_event_time_utc": "2026-12-21T23:59:20Z"
+    }
+  ],
+  "schema": [
+    {
+      "dataset": "customers",
+      "original_columns": [
+        "customer_id",
+        "city",
+        "customer_segment",
+        "email"
+      ],
+      "normalized_columns": [
+        "customer_id",
+        "city",
+        "customer_segment",
+        "email"
+      ],
+      "missing": [],
+      "unexpected": [],
+      "duplicate_columns": false,
+      "approved_aliases": {},
+      "schema_version": "1.0",
+      "status": "PASS"
+    },
+    {
+      "dataset": "orders",
+      "original_columns": [
+        "order_id",
+        "customer_id",
+        "product_id",
+        "channel",
+        "order_timestamp",
+        "quantity",
+        "unit_price",
+        "discount",
+        "order_status"
+      ],
+      "normalized_columns": [
+        "order_id",
+        "customer_id",
+        "product_id",
+        "channel",
+        "order_timestamp",
+        "quantity",
+        "unit_price",
+        "discount",
+        "order_status"
+      ],
+      "missing": [],
+      "unexpected": [],
+      "duplicate_columns": false,
+      "approved_aliases": {},
+      "schema_version": "1.0",
+      "status": "PASS"
+    },
+    {
+      "dataset": "payments",
+      "original_columns": [
+        "payment_id",
+        "order_id",
+        "payment_timestamp",
+        "payment_amount",
+        "payment_status",
+        "payment_method"
+      ],
+      "normalized_columns": [
+        "payment_id",
+        "order_id",
+        "payment_timestamp",
+        "payment_amount",
+        "payment_status",
+        "payment_method"
+      ],
+      "missing": [],
+      "unexpected": [],
+      "duplicate_columns": false,
+      "approved_aliases": {},
+      "schema_version": "1.0",
+      "status": "PASS"
+    },
+    {
+      "dataset": "inventory_events",
+      "original_columns": [
+        "event_id",
+        "product_id",
+        "event_timestamp",
+        "location_id",
+        "stock_change",
+        "event_type"
+      ],
+      "normalized_columns": [
+        "event_id",
+        "product_id",
+        "event_timestamp",
+        "location_id",
+        "stock_change",
+        "event_type"
+      ],
+      "missing": [],
+      "unexpected": [],
+      "duplicate_columns": false,
+      "approved_aliases": {},
+      "schema_version": "1.0",
+      "status": "PASS"
+    },
+    {
+      "dataset": "delivery_events",
+      "original_columns": [
+        "event_id",
+        "order_id",
+        "event_timestamp",
+        "delivery_status",
+        "location_id"
+      ],
+      "normalized_columns": [
+        "event_id",
+        "order_id",
+        "event_timestamp",
+        "delivery_status",
+        "location_id"
+      ],
+      "missing": [],
+      "unexpected": [],
+      "duplicate_columns": false,
+      "approved_aliases": {},
+      "schema_version": "1.0",
+      "status": "PASS"
+    }
+  ],
+  "stream": {
+    "source_lines": 6000,
+    "accepted_envelopes": 6000,
+    "quarantined_envelopes": 0,
+    "new_lines": 0,
+    "late_events": [
+      {
+        "event_id": "S3000",
+        "partition_date": "2026-12-22",
+        "latency_seconds": 7200
+      },
+      {
+        "event_id": "S5000",
+        "partition_date": "2026-12-22",
+        "latency_seconds": 7200
+      }
+    ],
+    "watermark": "2026-12-22T16:24:45+00:00"
+  },
+  "gross_amount": "97442060.00",
+  "discount": "627191.00",
+  "net_amount": "96814869.00",
+  "curated_path": "data/curated",
+  "generation_path": "outputs/jyosthna_generations/20261228T095008-37236c1d",
+  "curated_datasets": {
+    "customers": "customers",
+    "orders": "orders",
+    "payments": "payments",
+    "inventory_events": "inventory",
+    "delivery_events": "deliveries",
+    "stream_events": "stream_events",
+    "event_windows_5min": "event_windows_5min"
+  },
+  "quarantine_path": "data/quarantine/jyosthna/20261228T095008-37236c1d",
+  "input_hashes": {
+    "customer_master.csv": "b621ef9b446ec78c285ed6b69458cc994a92b0be60d1923acd9db434a7c6f6e0",
+    "orders_batch.csv": "36a90e57838d8150fddf18f244f4b427870f923d9363735b03df66c064cad082",
+    "payments_batch.csv": "e47e9e29c2e161787fe688d317c464446a70b5208fd89dbe5bbad490f3d493aa",
+    "inventory_events.csv": "f0977483aa6cfd2d5b5d2b16d56c25a655fbf380807f271827a20f6b807d3fa0",
+    "delivery_events.csv": "0bd6fef22c17cd8e748ecfe1fde93cf384a3b94411de3066de48f518884287f4",
+    "stream_events.json": "4b170f856fb7e13a39468be8bad1fedd2320dd90bdb0da8511014abeb20dacac"
+  }
+}

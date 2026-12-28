@@ -38,6 +38,18 @@ def land_sources(root, contract, manifest_required=True):
     input_root = root/"data/input"
     names = [v["file"] for v in contract["datasets"].values()] + [contract["stream"]["file"]]
     manifest = json.loads((root/"config/input_manifest.json").read_text()) if manifest_required else {}
+    # Reuse only checksum-verified objects from the local ingestion database.
+    registered = {}
+    dbpath = root/"checkpoints/ingestion_ledger.db"
+    if dbpath.is_file() and manifest_required:
+        import sqlite3
+        from contextlib import closing
+        with closing(sqlite3.connect(dbpath.as_uri()+"?mode=ro", uri=True)) as db:
+            for fname, sha256, key in db.execute("SELECT file_name, checksum, object_key FROM ingestion_ledger"):
+                path = (root/key).resolve()
+                if not path.is_relative_to((root/"data/raw").resolve()):
+                    raise ValueError("Invalid landing key")
+                registered[fname, sha256] = path
     snapshots = {}
     ledger = []
     for name in names:
@@ -50,6 +62,8 @@ def land_sources(root, contract, manifest_required=True):
         raw = root/"data/raw"/f"source={source.stem}"/f"ingest_date={date}"/sha/name
         # Check old arrivals across dates so a retry never writes a second copy.
         prior = sorted((root/"data/raw"/f"source={source.stem}").glob(f"ingest_date=*/{sha}/{name}"))
+        if (name, sha) in registered:
+            prior = [registered[name, sha]]
         if prior:
             raw = prior[0]
             if digest(raw.read_bytes()) != sha:
