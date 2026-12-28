@@ -1,0 +1,129 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ProtectLake",
+      "Effect": "Deny",
+      "Action": [
+        "s3:PutObject",
+        "s3:DeleteObject",
+        "s3:DeleteObjectVersion"
+      ],
+      "Resource": "arn:aws:s3:::metromart-day07-example/*"
+    },
+    {
+      "Sid": "PrivateZones",
+      "Effect": "Deny",
+      "Action": [
+        "s3:GetObject",
+        "s3:GetObjectVersion"
+      ],
+      "Resource": [
+        "arn:aws:s3:::metromart-day07-example/data/raw/*",
+        "arn:aws:s3:::metromart-day07-example/data/quarantine/*",
+        "arn:aws:s3:::metromart-day07-example/data/curated/customers/*",
+        "arn:aws:s3:::metromart-day07-example/data/curated/restricted/*"
+      ]
+    },
+    {
+      "Sid": "ListPrefixes",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket"
+      ],
+      "Resource": "arn:aws:s3:::metromart-day07-example",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": [
+            "data/curated/approved/orders/*",
+            "data/curated/approved/customers/*",
+            "data/curated/approved/payments/*",
+            "data/curated/approved/inventory/*",
+            "data/curated/approved/deliveries/*",
+            "data/curated/approved/operations/*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "ReadApproved",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::metromart-day07-example/data/curated/approved/orders/*",
+        "arn:aws:s3:::metromart-day07-example/data/curated/approved/customers/*",
+        "arn:aws:s3:::metromart-day07-example/data/curated/approved/payments/*",
+        "arn:aws:s3:::metromart-day07-example/data/curated/approved/inventory/*",
+        "arn:aws:s3:::metromart-day07-example/data/curated/approved/deliveries/*",
+        "arn:aws:s3:::metromart-day07-example/data/curated/approved/operations/*"
+      ]
+    },
+    {
+      "Sid": "ReadMetadata",
+      "Effect": "Allow",
+      "Action": [
+        "glue:GetDatabase",
+        "glue:GetTable",
+        "glue:GetPartitions",
+        "glue:GetPartition",
+        "glue:BatchGetPartition"
+      ],
+      "Resource": [
+        "arn:aws:glue:ap-south-1:123456789012:catalog",
+        "arn:aws:glue:ap-south-1:123456789012:database/metromart_safe",
+        "arn:aws:glue:ap-south-1:123456789012:table/metromart_safe/orders",
+        "arn:aws:glue:ap-south-1:123456789012:table/metromart_safe/customers",
+        "arn:aws:glue:ap-south-1:123456789012:table/metromart_safe/payments",
+        "arn:aws:glue:ap-south-1:123456789012:table/metromart_safe/inventory",
+        "arn:aws:glue:ap-south-1:123456789012:table/metromart_safe/deliveries",
+        "arn:aws:glue:ap-south-1:123456789012:table/metromart_safe/operations"
+      ]
+    },
+    {
+      "Sid": "QueryGroup",
+      "Effect": "Allow",
+      "Action": [
+        "athena:StartQueryExecution",
+        "athena:GetQueryExecution",
+        "athena:GetQueryResults",
+        "athena:GetWorkGroup",
+        "athena:StopQueryExecution"
+      ],
+      "Resource": "arn:aws:athena:ap-south-1:123456789012:workgroup/metromart-read"
+    },
+    {
+      "Sid": "ResultBucket",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetBucketLocation"
+      ],
+      "Resource": "arn:aws:s3:::metromart-results-example"
+    },
+    {
+      "Sid": "ListResults",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket"
+      ],
+      "Resource": "arn:aws:s3:::metromart-results-example",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": "read/*"
+        }
+      }
+    },
+    {
+      "Sid": "ResultObjects",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:GetObject",
+        "s3:AbortMultipartUpload",
+        "s3:ListMultipartUploadParts"
+      ],
+      "Resource": "arn:aws:s3:::metromart-results-example/read/*"
+    }
+  ]
+}
