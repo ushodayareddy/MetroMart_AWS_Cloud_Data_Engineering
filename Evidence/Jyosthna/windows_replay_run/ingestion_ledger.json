@@ -1,0 +1,62 @@
+[
+  {
+    "source": "customer_master.csv",
+    "object_key": "data/raw/source=customer_master/ingest_date=2026-12-28/b621ef9b446ec78c285ed6b69458cc994a92b0be60d1923acd9db434a7c6f6e0/customer_master.csv",
+    "sha256": "b621ef9b446ec78c285ed6b69458cc994a92b0be60d1923acd9db434a7c6f6e0",
+    "arrival_time": "2026-12-28T09:18:54.935231+00:00",
+    "observed_at": "2026-12-28T09:24:59.609567+00:00",
+    "status": "TRANSFORMED",
+    "disposition": "REUSED_IMMUTABLE_RAW",
+    "input_bytes": 261552
+  },
+  {
+    "source": "orders_batch.csv",
+    "object_key": "data/raw/source=orders_batch/ingest_date=2026-12-28/36a90e57838d8150fddf18f244f4b427870f923d9363735b03df66c064cad082/orders_batch.csv",
+    "sha256": "36a90e57838d8150fddf18f244f4b427870f923d9363735b03df66c064cad082",
+    "arrival_time": "2026-12-28T09:18:54.952108+00:00",
+    "observed_at": "2026-12-28T09:24:59.618551+00:00",
+    "status": "TRANSFORMED",
+    "disposition": "REUSED_IMMUTABLE_RAW",
+    "input_bytes": 1730375
+  },
+  {
+    "source": "payments_batch.csv",
+    "object_key": "data/raw/source=payments_batch/ingest_date=2026-12-28/e47e9e29c2e161787fe688d317c464446a70b5208fd89dbe5bbad490f3d493aa/payments_batch.csv",
+    "sha256": "e47e9e29c2e161787fe688d317c464446a70b5208fd89dbe5bbad490f3d493aa",
+    "arrival_time": "2026-12-28T09:18:54.982135+00:00",
+    "observed_at": "2026-12-28T09:24:59.624685+00:00",
+    "status": "TRANSFORMED",
+    "disposition": "REUSED_IMMUTABLE_RAW",
+    "input_bytes": 1427118
+  },
+  {
+    "source": "inventory_events.csv",
+    "object_key": "data/raw/source=inventory_events/ingest_date=2026-12-28/f0977483aa6cfd2d5b5d2b16d56c25a655fbf380807f271827a20f6b807d3fa0/inventory_events.csv",
+    "sha256": "f0977483aa6cfd2d5b5d2b16d56c25a655fbf380807f271827a20f6b807d3fa0",
+    "arrival_time": "2026-12-28T09:18:55.005419+00:00",
+    "observed_at": "2026-12-28T09:24:59.629826+00:00",
+    "status": "TRANSFORMED",
+    "disposition": "REUSED_IMMUTABLE_RAW",
+    "input_bytes": 379724
+  },
+  {
+    "source": "delivery_events.csv",
+    "object_key": "data/raw/source=delivery_events/ingest_date=2026-12-28/0bd6fef22c17cd8e748ecfe1fde93cf384a3b94411de3066de48f518884287f4/delivery_events.csv",
+    "sha256": "0bd6fef22c17cd8e748ecfe1fde93cf384a3b94411de3066de48f518884287f4",
+    "arrival_time": "2026-12-28T09:18:55.032147+00:00",
+    "observed_at": "2026-12-28T09:24:59.639603+00:00",
+    "status": "TRANSFORMED",
+    "disposition": "REUSED_IMMUTABLE_RAW",
+    "input_bytes": 1078745
+  },
+  {
+    "source": "stream_events.json",
+    "object_key": "data/raw/source=stream_events/ingest_date=2026-12-28/4b170f856fb7e13a39468be8bad1fedd2320dd90bdb0da8511014abeb20dacac/stream_events.json",
+    "sha256": "4b170f856fb7e13a39468be8bad1fedd2320dd90bdb0da8511014abeb20dacac",
+    "arrival_time": "2026-12-28T09:18:55.042318+00:00",
+    "observed_at": "2026-12-28T09:24:59.644737+00:00",
+    "status": "TRANSFORMED",
+    "disposition": "REUSED_IMMUTABLE_RAW",
+    "input_bytes": 2042805
+  }
+]

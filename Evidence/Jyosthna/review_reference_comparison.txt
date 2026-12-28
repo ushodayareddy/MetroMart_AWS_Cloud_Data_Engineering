@@ -1,0 +1,8 @@
+PASS customers: 5,000 rows; 0 original-column differences; 0 replay differences; existing schema unchanged
+PASS orders: 28,000 rows; 0 original-column differences; 0 replay differences; existing schema unchanged
+PASS payments: 27,000 rows; 0 original-column differences; 0 replay differences; existing schema unchanged
+PASS inventory: 8,000 rows; 0 original-column differences; 0 replay differences; existing schema unchanged
+PASS deliveries: 20,000 rows; 0 original-column differences; 0 replay differences; existing schema unchanged
+PASS stream_events: 6,000 rows; 0 original-column differences; 0 replay differences; one intentional new payload_json column
+PASS event_windows_5min: 1,005 rows; 0 original-column differences; 0 replay differences; existing schema unchanged
+PASS real pre-review baseline checkpoint migration: 6,000 accepted; 0 new lines; 2 retained late events; 6,000 reserved IDs.
