@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# MetroMart Project
+venv/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.aws/
+*.pem
+spark-warehouse/
+metastore_db/
+derby.log
+*.duckdb
+*.duckdb.wal
