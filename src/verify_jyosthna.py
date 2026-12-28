@@ -6,9 +6,16 @@ from collections import Counter,defaultdict
 import pyarrow.dataset as ds
 import pyarrow.parquet as pq
 from src.publish_curated import DATASET_DIRS
+from src.jyosthna_lock import repository_lock
 
 def verify(root):
-    root=Path(root).resolve()
+    with repository_lock(root):
+        root=Path(root).resolve()
+        if (root/"checkpoints/jyosthna_publish_journal.json").exists():
+            raise RuntimeError("Unfinished publication; run recovery before verifying")
+        return _verify_locked(root)
+
+def _verify_locked(root):
     state=json.loads((root/"checkpoints/jyosthna_stream_checkpoint.json").read_text(encoding="utf-8"))
     report=state["published_run"]
     assert report["status"]=="PASS"
@@ -46,6 +53,8 @@ def verify(root):
     with (src/"stream_events.json").open(encoding="utf-8") as f:stream=[json.loads(line) for line in f]
     assert len(stream)==state["last_line"]==6000
     assert {r["event_id"] for r in stream}=={r["event_id"] for r in frames["stream_events"]}
+    assert {r["event_id"]:r["payload"] for r in stream} == {r["event_id"]:json.loads(r["payload_json"]) for r in frames["stream_events"]}
+    print("PASS complete contract-approved stream payload preserved")
     order_data += [e["payload"] for e in stream if e["event_type"]=="order"]
     controls={r["order_id"]:(Decimal(str(r["quantity"]))*Decimal(str(r["unit_price"])),Decimal(str(r["discount"]))) for r in order_data}
     orders={r["order_id"]:r for r in frames["orders"]}

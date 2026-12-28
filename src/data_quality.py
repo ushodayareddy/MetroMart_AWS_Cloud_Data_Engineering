@@ -61,6 +61,9 @@ def validate(spark, rows, dataset, spec, customer_keys=None):
         accepted=accepted.withColumn("event_date",F.to_date(F.col(spec["timestamp"])))
     return accepted,rejected,(df,ranked)
 
-def audit_rejects(df,dataset):
+def audit_rejects(df,dataset,spec=None):
+    sensitive = bool((spec or {}).get("sensitive")) or dataset == "customers"
     return [{"dataset":dataset,"source":r["_source"],"row_number":r["_row_number"],
-             "reason":";".join(r["_reasons"]),"raw":r["_raw"]} for r in df.toLocalIterator()]
+             "reason":";".join(r["_reasons"]),
+             "raw":"[REDACTED: sensitive dataset; see restricted immutable raw]" if sensitive else r["_raw"]}
+            for r in df.toLocalIterator()]

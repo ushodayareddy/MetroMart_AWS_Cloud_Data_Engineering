@@ -14,8 +14,8 @@ def spark_session():
     return spark
 
 def event_analytics(spark,state):
-    rows=[(r["event_id"],r["event_type"],r["event_time"],r["ingestion_time"],r["latency_seconds"],r["late"],r["partition_date"],r["payload"]["order_id"]) for r in state["accepted"]]
-    schema=StructType([StructField("event_id",StringType()),StructField("event_type",StringType()),StructField("event_time",StringType()),StructField("ingestion_time",StringType()),StructField("latency_seconds",LongType()),StructField("late",BooleanType()),StructField("event_date",StringType()),StructField("order_id",StringType())])
+    rows=[(r["event_id"],r["event_type"],r["event_time"],r["ingestion_time"],r["latency_seconds"],r["late"],r["partition_date"],r["payload"]["order_id"],r["payload_json"]) for r in state["accepted"]]
+    schema=StructType([StructField("event_id",StringType()),StructField("event_type",StringType()),StructField("event_time",StringType()),StructField("ingestion_time",StringType()),StructField("latency_seconds",LongType()),StructField("late",BooleanType()),StructField("event_date",StringType()),StructField("order_id",StringType()),StructField("payload_json",StringType())])
     events=spark.createDataFrame(rows,schema).withColumn("event_time",F.to_timestamp("event_time")).withColumn("ingestion_time",F.to_timestamp("ingestion_time")).withColumn("event_date",F.to_date("event_date"))
     # Rolling five-minute event windows evaluated every minute.
     counts=events.groupBy(F.window("event_time","5 minutes","1 minute").alias("window")).agg(

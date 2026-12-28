@@ -12,8 +12,13 @@ from src.transformation import spark_session,event_analytics
 from src.parquet_writer import write_parquet
 from src.publish_curated import DATASET_DIRS,publish,recover_publish
 from pyspark.sql import functions as F
+from src.jyosthna_lock import repository_lock
 
 def run(root,writer="auto",allow_modified=False):
+    with repository_lock(root):
+        return _run_locked(root,writer,allow_modified)
+
+def _run_locked(root,writer,allow_modified):
     root=Path(root).resolve()
     start=utc_now()
     run_id=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")+"-"+uuid.uuid4().hex[:8]
@@ -27,7 +32,7 @@ def run(root,writer="auto",allow_modified=False):
     recover_publish(root,prev)
     ledger=[]; spark=None; accepted_frames={}; cached=[]; outcomes=[]; schemas=[]
     try:
-        snapshots,ledger=land_sources(root,contract,not allow_modified)
+        snapshots,ledger=land_sources(root,contract,not allow_modified,prev)
         for e in ledger:print("BATCH/STREAM RAW LANDING",e["source"],e["disposition"],e["sha256"][:16],flush=True)
         state=process_stream(snapshots[contract["stream"]["file"]],contract,prev)
         print(f"STREAM | {state['last_line']} lines | {len(state['accepted'])} accepted envelopes | {len(state['rejected'])} quarantined | {state['new_lines']} new lines")
@@ -46,7 +51,7 @@ def run(root,writer="auto",allow_modified=False):
             accepted=accepted.persist()
             cached.append(accepted)
             clean_count=accepted.count()
-            rejects=pre_reject+audit_rejects(reject,dataset)
+            rejects=pre_reject+audit_rejects(reject,dataset,spec)
             unparsed_records=sum(r["row_number"]==0 for r in pre_reject)
             duplicate_count=sum("BUSINESS_KEY" in r["reason"] for r in rejects)
             rejected_count=len(rejects)-unparsed_records

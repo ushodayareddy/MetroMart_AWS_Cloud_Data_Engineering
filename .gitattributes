@@ -1,0 +1,3 @@
+# Preserve manifest-tracked source bytes on all checkouts.
+data/input/*.csv -text
+data/input/stream_events.json -text

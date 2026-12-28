@@ -9,6 +9,7 @@ import re
 import shutil
 from pathlib import Path
 from src.batch_ingestion import atomic_json
+from src.jyosthna_lock import repository_lock
 
 DATASET_DIRS={"customers":"customers","orders":"orders","payments":"payments",
               "inventory_events":"inventory","delivery_events":"deliveries",
@@ -27,8 +28,18 @@ def _remove(path):
     elif path.exists() or path.is_symlink():
         path.unlink()
 
-def recover_publish(root,checkpoint):
-    """Restore previous canonical folders if a publish did not commit."""
+def _read_checkpoint(root):
+    path = Path(root)/"checkpoints/jyosthna_stream_checkpoint.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+def recover_publish(root,checkpoint=None):
+    """Restore previous canonical folders if a publish did not commit.
+    Read the committed marker only after obtaining the lock, not from a stale caller.
+    """
+    with repository_lock(root):
+        return _recover_locked(root,_read_checkpoint(root))
+
+def _recover_locked(root,checkpoint):
     root=Path(root)
     journal=root/"checkpoints/jyosthna_publish_journal.json"
     if not journal.exists():
@@ -56,7 +67,13 @@ def recover_publish(root,checkpoint):
     if work.exists():shutil.rmtree(work)
 
 def publish(root,run_id,generation,report,prior_checkpoint,commit_checkpoint,fail_after=None):
+    with repository_lock(root):
+        return _publish_locked(root,run_id,generation,report,prior_checkpoint,commit_checkpoint,fail_after)
+
+def _publish_locked(root,run_id,generation,report,prior_checkpoint,commit_checkpoint,fail_after):
     root=Path(root).resolve()
+    if _read_checkpoint(root) != prior_checkpoint:
+        raise RuntimeError("Checkpoint changed since generation started; rerun before publishing")
     work,journal=_paths(root,run_id)
     if journal.exists():
         raise RuntimeError("Publication already in progress; run recovery first")
@@ -95,8 +112,13 @@ def publish(root,run_id,generation,report,prior_checkpoint,commit_checkpoint,fai
             if fail_after==i:
                 raise RuntimeError("Controlled publication failure")
         commit_checkpoint()
+        committed = _read_checkpoint(root)
+        if not committed or committed.get("published_run",{}).get("run_id") != run_id:
+            raise RuntimeError("Checkpoint commit marker missing after publication")
     except BaseException:
         # Journal remains if restoration itself fails; next run restores it.
-        recover_publish(root,prior_checkpoint)
+        # A callback may have completed its atomic replacement just before
+        # an exception. Use the durable marker to distinguish commit/rollback.
+        recover_publish(root)
         raise
-    recover_publish(root,{"published_run":{"run_id":run_id}})
+    recover_publish(root)

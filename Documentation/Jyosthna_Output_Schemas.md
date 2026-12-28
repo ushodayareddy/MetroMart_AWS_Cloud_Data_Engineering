@@ -8,8 +8,10 @@ All IDs and enumerations are strings. Timestamp values are UTC and daily Hive ev
 | data/curated/customers/ | customer_id, city, customer_segment (email excluded) | customer_id |
 | data/curated/inventory/ | event_id, product_id, event_timestamp (timestamp), location_id, stock_change (int), event_type, event_date | event_id |
 | data/curated/deliveries/ | event_id, order_id, event_timestamp (timestamp), delivery_status, location_id, event_date | event_id |
+| data/curated/stream_events/ | event_id, event_type, event_time (timestamp), ingestion_time (timestamp), latency_seconds (long), late (boolean), event_date, order_id, payload_json (string, complete contract-approved JSON payload with exact numeric tokens) | event_id |
+| data/curated/event_windows_5min/ | window_start (timestamp), window_end (timestamp), order_event_count (long), payment_event_count (long) | five-minute window, one-minute slide |
 
-Use DuckDB read_parquet('data/curated/orders/**/*.parquet', hive_partitioning=true) and corresponding paths. Extra stream_events and event_windows_5min folders provide operational data. Do not query outputs/jyosthna_generations as a combined table. Wait for publish journal to disappear before querying canonical directories.
+Use DuckDB read_parquet('data/curated/orders/**/*.parquet', hive_partitioning=true) and corresponding paths. Extra stream_events and event_windows_5min folders provide operational data. Do not query outputs/jyosthna_generations as a combined table. Schedule reads outside active Jyosthna runs/publication, or hold the cooperative repository_lock; a journal absence check alone does not serialize readers. The only additive curated schema change is payload_json on stream_events; the five business tables and window schema are unchanged. Coordinate this addition with Usha and Shreya before final integration.
 
 Quality summary: outputs/quality/quality_summary.csv (dataset, run_id, source_rows, batch_rows, stream_payload_rows, accepted, rejected, duplicate_rows, rejection_pct, schema_status, max_event_time_utc, started_at, ended_at, status).
 
