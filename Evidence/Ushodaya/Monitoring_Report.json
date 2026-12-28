@@ -1,0 +1,124 @@
+{
+  "monitoring_mode": "LOCAL_AWS_SIMULATION",
+  "scope": "Recovery tests and synthetic input",
+  "generated_at": "2026-12-28T08:56:37.561429+00:00",
+  "metrics": [
+    {
+      "metric": "RecoveryRuns",
+      "value": 6,
+      "unit": "Count",
+      "timestamp": "2026-12-28T08:56:37.561429+00:00"
+    },
+    {
+      "metric": "FailedRuns",
+      "value": 4,
+      "unit": "Count",
+      "timestamp": "2026-12-28T08:56:37.561429+00:00"
+    },
+    {
+      "metric": "SuccessfulRuns",
+      "value": 1,
+      "unit": "Count",
+      "timestamp": "2026-12-28T08:56:37.561429+00:00"
+    },
+    {
+      "metric": "SkippedRuns",
+      "value": 1,
+      "unit": "Count",
+      "timestamp": "2026-12-28T08:56:37.561429+00:00"
+    },
+    {
+      "metric": "SuccessRate",
+      "value": 20.0,
+      "unit": "Percent",
+      "timestamp": "2026-12-28T08:56:37.561429+00:00"
+    },
+    {
+      "metric": "AverageDuration",
+      "value": 0.1648,
+      "unit": "Seconds",
+      "timestamp": "2026-12-28T08:56:37.561429+00:00"
+    },
+    {
+      "metric": "RawRecords",
+      "value": 88000,
+      "unit": "Count",
+      "timestamp": "2026-12-28T08:56:37.561429+00:00"
+    },
+    {
+      "metric": "RawFiles",
+      "value": 6,
+      "unit": "Count",
+      "timestamp": "2026-12-28T08:56:37.561429+00:00"
+    },
+    {
+      "metric": "DuplicateFilesSkipped",
+      "value": 6,
+      "unit": "Count",
+      "timestamp": "2026-12-28T08:56:37.561429+00:00"
+    },
+    {
+      "metric": "StreamEvents",
+      "value": 6000,
+      "unit": "Count",
+      "timestamp": "2026-12-28T08:56:37.561429+00:00"
+    },
+    {
+      "metric": "LateEvents",
+      "value": 2,
+      "unit": "Count",
+      "timestamp": "2026-12-28T08:56:37.561429+00:00"
+    },
+    {
+      "metric": "AverageLatency",
+      "value": 7.4,
+      "unit": "Seconds",
+      "timestamp": "2026-12-28T08:56:37.561429+00:00"
+    },
+    {
+      "metric": "MaximumLatency",
+      "value": 7200.0,
+      "unit": "Seconds",
+      "timestamp": "2026-12-28T08:56:37.561429+00:00"
+    },
+    {
+      "metric": "LatencyBreaches",
+      "value": 2,
+      "unit": "Count",
+      "timestamp": "2026-12-28T08:56:37.561429+00:00"
+    },
+    {
+      "metric": "StreamFreshness",
+      "value": 136.28,
+      "unit": "Hours",
+      "timestamp": "2026-12-28T08:56:37.561429+00:00"
+    }
+  ],
+  "alerts": [
+    {
+      "alarm_name": "HistoricalExecutionFailure",
+      "severity": "CRITICAL",
+      "message": "4 failed recovery test executions recorded",
+      "timestamp": "2026-12-28T08:56:37.561429+00:00"
+    },
+    {
+      "alarm_name": "LowRecoverySuccessRate",
+      "severity": "WARNING",
+      "message": "Recovery test success rate is 20.0%",
+      "timestamp": "2026-12-28T08:56:37.561429+00:00"
+    },
+    {
+      "alarm_name": "HighIngestionLatency",
+      "severity": "WARNING",
+      "message": "2 events exceeded 15 minutes",
+      "timestamp": "2026-12-28T08:56:37.561429+00:00"
+    },
+    {
+      "alarm_name": "DataFreshnessBreach",
+      "severity": "WARNING",
+      "message": "Synthetic stream event age exceeds 24 hours",
+      "timestamp": "2026-12-28T08:56:37.561429+00:00"
+    }
+  ],
+  "total_alerts": 4
+}

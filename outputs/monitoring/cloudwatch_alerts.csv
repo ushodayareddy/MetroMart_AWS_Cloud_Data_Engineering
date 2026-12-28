@@ -1,0 +1,5 @@
+alarm_name,severity,message,timestamp
+HistoricalExecutionFailure,CRITICAL,4 failed recovery test executions recorded,2026-12-28T08:56:37.561429+00:00
+LowRecoverySuccessRate,WARNING,Recovery test success rate is 20.0%,2026-12-28T08:56:37.561429+00:00
+HighIngestionLatency,WARNING,2 events exceeded 15 minutes,2026-12-28T08:56:37.561429+00:00
+DataFreshnessBreach,WARNING,Synthetic stream event age exceeds 24 hours,2026-12-28T08:56:37.561429+00:00
