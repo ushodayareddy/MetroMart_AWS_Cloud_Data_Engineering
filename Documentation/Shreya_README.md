@@ -20,7 +20,7 @@ Open [Retail operations](http://127.0.0.1:8517/). Stop with Ctrl+C. Select Batch
 
 Run `python -m src.analytics` for curated mode. Launch the same dashboard command without the final `-- --preview`. Requires data/curated/{orders,payments,customers,inventory,deliveries}/ with recursive Parquet files, including Hive partitions. Required columns are in src/catalog.py FIELDS. Use unique business keys, UTC timestamps, whole units and two-decimal amounts. The supplied contract has one line per order and one discount. A different grain needs a stable line key and discount allocation agreement before loading. No inferred product names, currency or opening balances.
 
-Quality input is outputs/quality/quality_summary.csv and execution input is logs/run_log.csv. Both need source and run_id, one row per pair. Quality columns include input_count, accepted_count, rejected_count, duplicate_count and latest_event_time. Runs use status and end_time. See OPS for aliases. Unavailable inputs leave operational measures blank. Review schema conflicts with producers before running. Inspect outputs/analytics/catalog.json for counts, fields, missing inputs and benchmark. Check the six CSVs under outputs/analytics and outputs/reconciliation plus the reconciliation summary. Preserve prior evidence before a rerun because exports of the same mode are replaced.
+Quality comes from outputs/quality/quality_summary.csv. The reader accepts Jyosthna’s dataset, run_id, source_rows, accepted, rejected, duplicate_rows, max_event_time_utc and ended_at. A PASS row describes data quality. Execution history comes from logs/orchestration_run_log.csv, with run_id, mode, status and end_time. These rows are labeled orchestrator/<mode> to keep pipeline executions separate from dataset quality checks. Without that file the reader also supports a source-level logs/run_log.csv with source and run_id. Use one row per pair. See OPS in src/catalog.py for aliases. Schedule analytics after publication. An active checkpoints/jyosthna_publish_journal.json blocks curated reads. Unavailable inputs leave operational measures blank. Review schema conflicts with producers before running. Inspect outputs/analytics/catalog.json for counts, fields, missing inputs and benchmark. Check the six CSVs under outputs/analytics and outputs/reconciliation plus the reconciliation summary. Preserve prior evidence before a rerun because exports of the same mode are replaced.
 
 Preview reads the checked synthetic files directly into memory. It assumes the supplied unique stream IDs and clean payloads. No checkpointing or production transformations run. Only preview modes read Evidence/Shreya/recovery_sample.csv, the first eight columns from [Ushodaya's recovery log](https://github.com/ushodayareddy/MetroMart_AWS_Cloud_Data_Engineering/blob/206dc6ea9e404d7e953086f7deba7a5a6b97cd2e/logs/recovery_run_log.csv). This removes raw error text. The preview is intentionally separate from the team's final output. Recreate batch detail with the batch command.
 
@@ -48,7 +48,8 @@ Select only needed fields, filter early on date partitions, aggregate each side 
 - [x] E roles, deny and allow tests, customer projection, S3/KMS and Glue/Athena design.
 - [x] F catalog, Q1–Q6, independent totals, CSV privacy, dashboard filters and missing-file path.
 - [x] Local cost comparison, small-file experiment, evidence, failure record and individual guide.
-- [ ] Confirm final upstream schema, rerun curated reports, replace preview captures with final evidence and reconcile with the team.
+- [x] Verify Jyosthna’s Parquet and quality schema, rerun all reports and reconcile against the independent controls.
+- [x] Compare the local replay with both logged full runs and the team’s published reconciliation.
 - [ ] Only if deployed separately, test actual grants, encryption and monitoring in AWS.
 
 ## Integrating the team cloud example
@@ -74,3 +75,18 @@ Operations reads the two exports written by the team's monitoring stage. Rerun S
 - Recovery success is a **TEST METRIC**. Failures are injected intentionally. The [team export used for validation](https://github.com/ushodayareddy/MetroMart_AWS_Cloud_Data_Engineering/tree/ca9c3b93c1847cdfbe8b53a6fe2aac38c021bcf1/outputs/monitoring) records one success, four failures and two skips. The earlier recovery log sample has one skip. Both yield 1 / (1 + 4) = 20%. The snapshot records 6,000 stream events, two latency breaches and four alerts. See [the integration check](../Evidence/Shreya/monitoring-validation.txt).
 
 The standalone demo ZIP includes a copy of the two team exports from the linked commit for offline replay. On a fresh branch checkout, use the team's monitoring outputs when available. Do not commit generated team files to the individual branch.
+
+
+## Curated demonstration
+
+The downloadable ZIP contains an isolated local replay of [Jyosthna’s published transformation](https://github.com/ushodayareddy/MetroMart_AWS_Cloud_Data_Engineering/commit/6f2722a4e47658137565f6108581156286352c1a). The five Parquet folders, quality summary and [team execution log](https://github.com/ushodayareddy/MetroMart_AWS_Cloud_Data_Engineering/blob/8286bddda0a8c44e1e1c2c47bf949f04c3a474ff/logs/orchestration_run_log.csv) are demo inputs. Use a fresh workspace for ingestion. Do not publish over the demo folders. The GitHub branch includes individual code and [validation results](../Evidence/Shreya/curated-validation.txt). Generated team inputs remain outside the branch.
+
+After setup, run these commands from the extracted MetroMart directory.
+
+```bash
+python -m src.security_validation
+python -m src.analytics --mode curated
+python -m streamlit run dashboard/app.py --server.address 127.0.0.1 --server.port 8518 --server.headless true --browser.gatherUsageStats false --theme.base light --theme.primaryColor '#087e71'
+```
+
+Open [the local curated dashboard](http://127.0.0.1:8518). The final team export at 8286bdd supersedes the early monitoring snapshot above. The ZIP uses the team’s final quality summary, logs and 17 monitoring metrics with locally regenerated Parquet. One core and two full executions succeeded. Each full execution passed 13 stages. The recovery TEST METRIC is 2 / (2 + 4) = 33.33% with three skips excluded. Four alerts remain visible. The local Q6 report combines five final quality rows with three orchestrator rows. The team’s older Q6 view instead lists two sets of five source rows. Do not add input counts across runs. The customer master lacks event timestamps and its lag stays blank.
