@@ -19,12 +19,12 @@ INPUT = dict(orders="orders_batch", payments="payments_batch", customers="custom
 OPS = {
     "source": ("source", "dataset", "table_name"),
     "run_id": ("run_id", "pipeline_run_id"),
-    "processed_at": ("end_time", "processed_at", "processing_timestamp", "end_timestamp", "run_timestamp"),
-    "latest_event": ("latest_event", "latest_event_time", "max_event_time", "latest_source_timestamp"),
-    "total": ("input_count", "total_records", "input_records", "total_count", "input_rows"),
-    "accepted": ("accepted_count", "accepted_records", "output_count", "valid_records", "accepted_rows"),
-    "rejected": ("rejected_count", "rejected_records", "rejected_rows"),
-    "duplicates": ("duplicate_count", "duplicate_records", "duplicates"),
+    "processed_at": ("end_time", "ended_at", "processed_at", "processing_timestamp", "end_timestamp", "run_timestamp"),
+    "latest_event": ("latest_event", "max_event_time_utc", "latest_event_time", "max_event_time", "latest_source_timestamp"),
+    "total": ("input_count", "source_rows", "total_records", "input_records", "total_count", "input_rows"),
+    "accepted": ("accepted_count", "accepted", "accepted_records", "output_count", "valid_records", "accepted_rows"),
+    "rejected": ("rejected_count", "rejected", "rejected_records", "rejected_rows"),
+    "duplicates": ("duplicate_count", "duplicate_rows", "duplicate_records", "duplicates"),
     "status": ("status", "run_status", "pipeline_status"),
 }
 
@@ -49,15 +49,19 @@ def check_inputs(root):
 def register_ops(db, name, file):
     """Unknown metrics stay NULL. Never expose error messages or arbitrary columns."""
     columns = {}
+    orchestration = name == "runs" and file.name == "orchestration_run_log.csv"
     if file.exists() and file.stat().st_size:
         with file.open(encoding="utf-8-sig") as f:
             columns = {s.lower() for s in next(csv.reader(f))}
-        if not columns.intersection(OPS["source"]) or not columns.intersection(OPS["run_id"]):
+        source_ok = "mode" in columns if orchestration else columns.intersection(OPS["source"])
+        if not source_ok or not columns.intersection(OPS["run_id"]):
             raise ValueError(f"{name} needs source and run_id to attribute metrics")
     projections = []
     for field, aliases in OPS.items():
         col = next((f'"{s}"' for s in aliases if s in columns), "NULL")
-        if field in ("total", "accepted", "rejected", "duplicates"):
+        if orchestration and field == "source" and columns:
+            expr = """'orchestrator/' || lower(nullif(trim("mode"),''))"""
+        elif field in ("total", "accepted", "rejected", "duplicates"):
             expr = f"case when regexp_full_match({col}, '[0-9]+') then try_cast({col} as bigint) end"
         elif field in ("processed_at", "latest_event"):
             expr = f"try_cast({col} as timestamptz)"
@@ -80,6 +84,9 @@ def register(db, root=ROOT, mode="curated"):
     root = Path(root)
     if mode not in {"batch", "preview", "curated"}:
         raise ValueError("Use batch, preview or curated")
+    journal = root / "checkpoints/jyosthna_publish_journal.json"
+    if mode == "curated" and journal.exists():
+        raise ValueError("Curated publication in progress. Retry after the producer finishes.")
     db.execute("set timezone='UTC'")
     info = {"mode": mode, "tables": {}, "missing": []}
     if mode != "curated":
@@ -124,6 +131,10 @@ def register(db, root=ROOT, mode="curated"):
                       " or ".join(f"{s} is null" for s in fields.split())).fetchone()[0]:
             raise ValueError(f"Missing required values in {name}")
     ops = {"quality": root / "outputs/quality/quality_summary.csv", "runs": root / "logs/run_log.csv"}
+    central = root / "logs/orchestration_run_log.csv"
+    if mode == "curated" and central.is_file() and central.stat().st_size:
+        ops["runs"] = central
+        info["run_log"] = str(central.relative_to(root))
     if mode != "curated":
         ops = {"quality": root / "outputs/quality/preview-unused.csv",
                "runs": root / "Evidence/Shreya/recovery_sample.csv"}

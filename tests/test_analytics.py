@@ -108,3 +108,25 @@ def test_partitioned_catalog_and_quality(db, tmp_path):
     assert db.execute("select reject_pct,lag_minutes from freshness order by run_id").fetchall() == [(5,1440),(None,None),(None,None)]
     for view in REPORTS:
         db.execute(f"select * from {view}").fetchall()
+
+
+def test_team_quality_contract_and_publish_lock(db, tmp_path):
+    from src.catalog import register_ops
+    quality = tmp_path / "quality_summary.csv"
+    quality.write_text(
+        "run_id,dataset,source_rows,accepted,rejected,duplicate_rows,max_event_time_utc,ended_at,status\n"
+        "XY,orders,100,96,4,2,2026-12-01T02:00:00Z,2026-12-01T02:45:00Z,PASS\n")
+    register_ops(db, "quality", quality)
+    assert db.execute("""select source,run_id,total,accepted,rejected,duplicates,
+                          epoch(processed_at-latest_event)/60,status from quality""").fetchone() == (
+        "orders", "XY", 100, 96, 4, 2, 45, "PASS")
+    log = tmp_path / "orchestration_run_log.csv"
+    log.write_text("run_id,mode,end_time,status,error_summary\nP1,core,2026-12-02,SUCCESS,private\n")
+    register_ops(db, "runs", log)
+    assert db.execute("select source,run_id,status from runs").fetchall() == [
+        ("orchestrator/core", "P1", "SUCCESS")]
+    assert "error_summary" not in db.table("runs").columns
+    (tmp_path / "checkpoints").mkdir()
+    (tmp_path / "checkpoints/jyosthna_publish_journal.json").write_text("{}")
+    with pytest.raises(ValueError, match="publication"):
+        register(db, tmp_path)
