@@ -54,3 +54,23 @@ Select only needed fields, filter early on date partitions, aggregate each side 
 ## Integrating the team cloud example
 
 Ushodaya’s branch at 7ca0e02 adds config/s3_lake_config.json. Its S3 layout drops the local data/ parent. For that proposed deployment, replace metromart-day07-example with metromart-data-lake-example and map data/raw/, data/curated/ and data/quarantine/ to raw/, curated/ and quarantine/ in **every** resource, list condition, simulator target and test. Keep the approved subprefix physically distinct. Use the team lifecycle windows of 365, 730 and 90 days respectively. Review KMS grants and bucket-key context together. Validate the rendered policies and test raw denial again before connecting any real workload. The checked-in educational example mirrors the local tree.
+
+## CloudWatch simulation and orchestrator handoff
+
+Run the following stages from the repository root with the project Python 3.11 interpreter. The team orchestrator already prepends the interpreter. Use these argument lists.
+
+| Stage | Arguments | Dependencies and outputs |
+|---|---|---|
+| IAM simulation | `["-m", "src.security_validation"]` | Independent. Writes Evidence/Shreya/permissions.csv. A denial in E01 is expected. |
+| Curated analytics | `["-m", "src.analytics", "--mode", "curated"]` | Run after transformation, quality and run logging. Includes catalog registration and six reports. See the integration contract above. |
+| Preview only | `["-m", "src.analytics", "--mode", "preview"]` | Separate demonstration using synthetic inputs. Never substitute for a failed curated run. |
+
+Each process returns zero on success. Failures return nonzero. Missing quality or run files are reported in catalog.json and leave affected KPIs unavailable. Fail the final publication check if required inputs are missing. Streamlit is a long-running viewer. Start it separately, outside the orchestrator timeout.
+
+Operations reads the two exports written by the team's monitoring stage. Rerun Streamlit or change a filter after the files change. These global measures are independent of retail filters. Each CSV loads independently. Missing files show a waiting message. Bad columns or values show a warning. No AWS credentials are needed.
+
+- `outputs/monitoring/monitoring_metrics.csv` contains metric, value, unit, timestamp. The newest timestamp per metric wins. Expand the table to see sample times in UTC.
+- `outputs/monitoring/cloudwatch_alerts.csv` contains alarm_name, severity, message, timestamp. The latest alerts appear first.
+- Recovery success is a **TEST METRIC**. Failures are injected intentionally. The [team export used for validation](https://github.com/ushodayareddy/MetroMart_AWS_Cloud_Data_Engineering/tree/ca9c3b93c1847cdfbe8b53a6fe2aac38c021bcf1/outputs/monitoring) records one success, four failures and two skips. The earlier recovery log sample has one skip. Both yield 1 / (1 + 4) = 20%. The snapshot records 6,000 stream events, two latency breaches and four alerts. See [the integration check](../Evidence/Shreya/monitoring-validation.txt).
+
+The standalone demo ZIP includes a copy of the two team exports from the linked commit for offline replay. On a fresh branch checkout, use the team's monitoring outputs when available. Do not commit generated team files to the individual branch.

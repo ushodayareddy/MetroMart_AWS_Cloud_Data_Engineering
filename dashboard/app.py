@@ -7,6 +7,7 @@ import plotly.express as px
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from dashboard import monitoring
 from src.analytics import build, metrics
 from src.catalog import register
 from src.security_validation import evidence
@@ -101,9 +102,9 @@ def page(db):
                          x="sales", y="channel", color="channel", orientation="h",
                          color_discrete_sequence=colors, text_auto=".3s"), 240)
         st.caption("GLOBAL   /   Master customers and orphan payments · " +
-                   ("Recovery tests only, skipped runs excluded from success" if mode != "curated" else "Pipeline runs"))
+                   ("Recovery TEST METRIC · intentional failures, skips excluded" if mode != "curated" else "Pipeline runs"))
         cards([("Customers", "customers"), ("Unmatched payments", "unmatched"),
-               ("Rejected records", "rejection_pct"), ("Run success", "success_pct")])
+               ("Rejected records", "rejection_pct"), ("Recovery · TEST METRIC" if mode != "curated" else "Run success", "success_pct")])
     with tabs[1]:
         st.subheader("Net sales by city")
         chart(px.bar(query("select city,sum(net) as sales from selected group by 1 order by 2 desc"),
@@ -136,6 +137,7 @@ def page(db):
         st.dataframe(query("select delivery_status,age_band,count(*) as orders,max(as_of) as reference_utc from ageing group by 1,2 order by 1,2"), hide_index=True)
         download(db, "ageing")
     with tabs[4]:
+        monitoring.show()
         st.subheader("Recovery test history" if mode != "curated" else "Pipeline history")
         st.caption("All runs · Lag requires a run-specific event timestamp. Blank means unknown. Skipped runs do not count toward success.")
         st.dataframe(query("select source,run_id,status,processed_at,total,accepted,rejected,reject_pct,lag_minutes,latest_event,duplicates from freshness"), hide_index=True)
@@ -153,5 +155,7 @@ with duckdb.connect() as connection:
     except (FileNotFoundError, ValueError) as exc:
         st.warning(str(exc))
         st.info("Choose a preview source to inspect the synthetic inputs.")
+        monitoring.show()
     except duckdb.Error:
         st.error("Could not load the lake. Verify the column types and file formats.")
+        monitoring.show()
