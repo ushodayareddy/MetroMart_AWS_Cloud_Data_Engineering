@@ -1,0 +1,25 @@
+{
+  "dataset": "payments",
+  "original_columns": [
+    "payment_id",
+    "order_id",
+    "payment_timestamp",
+    "payment_amount",
+    "payment_status",
+    "payment_method"
+  ],
+  "normalized_columns": [
+    "payment_id",
+    "order_id",
+    "payment_timestamp",
+    "payment_amount",
+    "payment_status",
+    "payment_method"
+  ],
+  "missing": [],
+  "unexpected": [],
+  "duplicate_columns": false,
+  "approved_aliases": {},
+  "schema_version": "1.0",
+  "status": "PASS"
+}
