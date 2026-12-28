@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0
+plugins: Faker-40.83.0, anyio-4.16.0
+collecting ... collected 21 items
+
+tests/test_analytics.py::test_independent_totals_and_safe_exports PASSED [  4%]
+tests/test_analytics.py::test_batch_contract_and_ranks PASSED            [  9%]
+tests/test_analytics.py::test_splits_failures_and_latest_delivery PASSED [ 14%]
+tests/test_analytics.py::test_no_curated_fallback PASSED                 [ 19%]
+tests/test_analytics.py::test_partitioned_catalog_and_quality PASSED     [ 23%]
+tests/test_dashboard.py::test_preview_filters_and_sections PASSED        [ 28%]
+tests/test_permissions.py::test_access[analytics-PutObject-raw/source=orders/probe.csv-False] PASSED [ 33%]
+tests/test_permissions.py::test_access[ingestion-PutObject-raw/source=orders/input.csv-True] PASSED [ 38%]
+tests/test_permissions.py::test_access[ingestion-PutObject-curated/orders/x-False] PASSED [ 42%]
+tests/test_permissions.py::test_access[ingestion-GetObject-raw/x-False] PASSED [ 47%]
+tests/test_permissions.py::test_access[transformation-GetObject-raw/x-True] PASSED [ 52%]
+tests/test_permissions.py::test_access[transformation-PutObject-curated/orders/x-True] PASSED [ 57%]
+tests/test_permissions.py::test_access[transformation-PutObject-quarantine/x-True] PASSED [ 61%]
+tests/test_permissions.py::test_access[analytics-GetObject-curated/approved/orders/x-True] PASSED [ 66%]
+tests/test_permissions.py::test_access[analytics-DeleteObject-curated/approved/orders/x-False] PASSED [ 71%]
+tests/test_permissions.py::test_access[analytics-GetObject-curated/customers/x-False] PASSED [ 76%]
+tests/test_permissions.py::test_access[analytics-GetObject-raw/x-False] PASSED [ 80%]
+tests/test_permissions.py::test_access[analytics-GetObject-quarantine/x-False] PASSED [ 85%]
+tests/test_permissions.py::test_access[analytics-GetObject-curated/approved/customers/x-True] PASSED [ 90%]
+tests/test_permissions.py::test_explicit_deny_wins PASSED                [ 95%]
+tests/test_permissions.py::test_separate_results_and_lists PASSED        [100%]
+
+============================== 21 passed in 5.48s ==============================
