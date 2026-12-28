@@ -1,0 +1,17 @@
+digraph MetroMart {
+graph [bgcolor="#F6F9FC",pad=.35,nodesep=.32,ranksep=.44,fontname="DejaVu Sans",label="METROMART    /    DAY 07     •     Local data lake\n ",labelloc=t,fontsize=19,fontcolor="#12304B"]
+node [shape=box,style="rounded,filled",margin="0.20,0.14",fontname="DejaVu Sans",color="#ABC2D8",fillcolor="#FFFFFF",fontcolor="#11304A",fontsize=12]
+edge [color="#557791",arrowsize=.7]
+a[label="5 batch CSVs\n82,000 rows"]; b[label="JSON stream\n6,000 events"]
+c[label="Raw landing  •  SHA-256 + SQLite ledger",fillcolor="#D9E9FF"]
+d[label="PySpark validation\nTypes, keys, deduplication",fillcolor="#D9E9FF"]
+e[label="Quarantine\nRows + reasons",fillcolor="#FFE9CE"]
+f[label="Snappy Parquet\n5 business tables + 2 event tables",fillcolor="#CCF2E7"]
+g[label="DuckDB catalog\n6 analytical views"]
+h[label="Streamlit\nCurated Parquet",fillcolor="#11304A",fontcolor=white]
+i[label="Quality summary\nSource run log"]
+j[label="SQLite checkpoints\nLate events + replay"]
+k[label="Monitoring CSVs\nMetrics + alerts"]
+a->c;b->c;c->d;d->e;d->f;d->i;f->g;i->g;g->h;b->j;j->k;i->k;k->h
+{rank=same;e;f;i}
+}
