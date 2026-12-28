@@ -1,0 +1,197 @@
+{
+  "mode": "curated",
+  "tables": {
+    "orders": {
+      "rows": 28000,
+      "schema": {
+        "order_id": "VARCHAR",
+        "customer_id": "VARCHAR",
+        "product_id": "VARCHAR",
+        "channel": "VARCHAR",
+        "order_timestamp": "TIMESTAMP WITH TIME ZONE",
+        "quantity": "BIGINT",
+        "unit_price": "DECIMAL(18,2)",
+        "discount": "DECIMAL(18,2)",
+        "order_status": "VARCHAR"
+      }
+    },
+    "payments": {
+      "rows": 27000,
+      "schema": {
+        "payment_id": "VARCHAR",
+        "order_id": "VARCHAR",
+        "payment_timestamp": "TIMESTAMP WITH TIME ZONE",
+        "payment_amount": "DECIMAL(18,2)",
+        "payment_status": "VARCHAR"
+      }
+    },
+    "customers": {
+      "rows": 5000,
+      "schema": {
+        "customer_id": "VARCHAR",
+        "city": "VARCHAR"
+      }
+    },
+    "inventory": {
+      "rows": 8000,
+      "schema": {
+        "event_id": "VARCHAR",
+        "product_id": "VARCHAR",
+        "event_timestamp": "TIMESTAMP WITH TIME ZONE",
+        "location_id": "VARCHAR",
+        "stock_change": "BIGINT",
+        "event_type": "VARCHAR"
+      }
+    },
+    "deliveries": {
+      "rows": 20000,
+      "schema": {
+        "event_id": "VARCHAR",
+        "order_id": "VARCHAR",
+        "event_timestamp": "TIMESTAMP WITH TIME ZONE",
+        "delivery_status": "VARCHAR",
+        "location_id": "VARCHAR"
+      }
+    },
+    "quality": {
+      "rows": 5,
+      "schema": {
+        "source": "VARCHAR",
+        "run_id": "VARCHAR",
+        "processed_at": "TIMESTAMP WITH TIME ZONE",
+        "latest_event": "TIMESTAMP WITH TIME ZONE",
+        "total": "BIGINT",
+        "accepted": "BIGINT",
+        "rejected": "BIGINT",
+        "duplicates": "BIGINT",
+        "status": "VARCHAR"
+      }
+    },
+    "runs": {
+      "rows": 3,
+      "schema": {
+        "source": "VARCHAR",
+        "run_id": "VARCHAR",
+        "processed_at": "TIMESTAMP WITH TIME ZONE",
+        "latest_event": "TIMESTAMP WITH TIME ZONE",
+        "total": "BIGINT",
+        "accepted": "BIGINT",
+        "rejected": "BIGINT",
+        "duplicates": "BIGINT",
+        "status": "VARCHAR"
+      }
+    },
+    "sales": {
+      "rows": 28000,
+      "schema": {
+        "order_id": "VARCHAR",
+        "product_id": "VARCHAR",
+        "channel": "VARCHAR",
+        "order_timestamp": "TIMESTAMP WITH TIME ZONE",
+        "sale_date": "DATE",
+        "city": "VARCHAR",
+        "quantity": "BIGINT",
+        "gross": "DECIMAL(37,2)",
+        "net": "DECIMAL(38,2)"
+      }
+    }
+  },
+  "missing": [],
+  "run_log": "logs/orchestration_run_log.csv",
+  "utc": "2026-12-28T10:13:25.796928+00:00",
+  "kpis": {
+    "net_sales": "96814869.00",
+    "orders": 28000,
+    "customers": 5000,
+    "unpaid": 1010,
+    "unmatched": 10,
+    "mismatches": 20,
+    "missing": 8000,
+    "rejection_pct": 0.0,
+    "success_pct": 100.0
+  },
+  "experiment": {
+    "all_days": {
+      "files": 22,
+      "partitions": 22,
+      "bytes": 479605,
+      "min_bytes": 1308,
+      "median_bytes": 22557.0,
+      "mean_bytes": 21800,
+      "max_bytes": 26228,
+      "below_1_MiB": 22
+    },
+    "matching_day": {
+      "files": 1,
+      "partitions": 1,
+      "bytes": 22450,
+      "min_bytes": 22450,
+      "median_bytes": 22450,
+      "mean_bytes": 22450,
+      "max_bytes": 22450,
+      "below_1_MiB": 1
+    },
+    "csv_bytes": 2174244,
+    "day": "2026-12-01",
+    "csv": {
+      "median_ms": 35.912,
+      "net": "4665555.00"
+    },
+    "parquet": {
+      "median_ms": 1.822,
+      "net": "4665555.00"
+    }
+  },
+  "curated_files": {
+    "orders": {
+      "files": 22,
+      "partitions": 22,
+      "bytes": 1183462,
+      "min_bytes": 3410,
+      "median_bytes": 55396.0,
+      "mean_bytes": 53794,
+      "max_bytes": 67016,
+      "below_1_MiB": 22
+    },
+    "payments": {
+      "files": 22,
+      "partitions": 22,
+      "bytes": 766224,
+      "min_bytes": 1959,
+      "median_bytes": 35107.0,
+      "mean_bytes": 34828,
+      "max_bytes": 60155,
+      "below_1_MiB": 22
+    },
+    "customers": {
+      "files": 1,
+      "partitions": 1,
+      "bytes": 34215,
+      "min_bytes": 34215,
+      "median_bytes": 34215,
+      "mean_bytes": 34215,
+      "max_bytes": 34215,
+      "below_1_MiB": 1
+    },
+    "inventory": {
+      "files": 20,
+      "partitions": 20,
+      "bytes": 190409,
+      "min_bytes": 8600,
+      "median_bytes": 9540.0,
+      "mean_bytes": 9520,
+      "max_bytes": 9972,
+      "below_1_MiB": 20
+    },
+    "deliveries": {
+      "files": 20,
+      "partitions": 20,
+      "bytes": 466690,
+      "min_bytes": 22408,
+      "median_bytes": 23155.0,
+      "mean_bytes": 23334,
+      "max_bytes": 24939,
+      "below_1_MiB": 20
+    }
+  }
+}

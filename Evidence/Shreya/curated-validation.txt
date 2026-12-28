@@ -1,0 +1,46 @@
+Local integration replay 2026-12-28T09:50:13.707581+00:00
+Data producer: Jyosthna 6f2722a, Python 3.11, Java 21, PySpark 4.0.1
+python -m src.run_jyosthna --writer arrow
+python -m src.verify_jyosthna
+PASS all six input SHA-256 hashes match the team manifest
+PASS customers: 5000 rows, unique business/event keys, Snappy
+PASS orders: 28000 rows, unique business/event keys, Snappy
+PASS payments: 27000 rows, unique business/event keys, Snappy
+PASS inventory_events: 8000 rows, unique business/event keys, Snappy
+PASS delivery_events: 20000 rows, unique business/event keys, Snappy
+PASS stream_events: 6000 rows, unique business/event keys, Snappy
+PASS curated customer email excluded
+PASS required quality_summary.csv: five reconciled datasets, 88,000 accepted
+PASS exact source-to-curated net sales 96814869
+PASS reconciliation {'unmatched_payments': 10, 'unpaid_orders': 1010, 'amount_mismatch': 20, 'missing_deliveries': 8000}
+PASS 2 late records retained; baseline zero rejects and duplicate rows
+ALL INDEPENDENT BASELINE CHECKS PASSED
+Run log: team-final-integration 0f946d3, one core run. Early snapshot, superseded below.
+python -m src.analytics --mode curated
+PASS independent Decimal and key comparison {'net_sales': Decimal('96814869.00'), 'orders': 28000, 'customers': 5000, 'unpaid': 1010, 'unmatched': 10, 'mismatches': 20, 'missing': 8000, 'rejection_pct': 0.0, 'success_pct': 100.0}
+PASS 88000 accepted, 0 rejected, 4 datasets with event lag, 1 undated customer master
+PASS daily_sales 245 rows
+PASS top_products 15 rows
+PASS reconciliation 28010 rows
+PASS movement 5487 rows
+PASS ageing 28000 rows
+PASS freshness 6 rows
+PASS seven CSVs checked for email headers, addresses and customer ID columns
+
+Final cross-check, 2026-12-28T10:15:02.329733+00:00 • 8286bddda0a8c44e1e1c2c47bf949f04c3a474ff
+PASS team export byte match outputs/monitoring/monitoring_metrics.csv
+PASS team export byte match outputs/monitoring/cloudwatch_alerts.csv
+PASS team export byte match logs/orchestration_run_log.csv
+PASS team export byte match logs/run_log.csv
+PASS PIPE_0a2c509165f3 core 7 successful stages
+PASS PIPE_f84e3e6a662f full 13 successful stages
+PASS PIPE_3fc6f6cb5fdc full 13 successful stages
+PASS independent totals and published team catalog agree
+PASS team rows match analytics/daily_sales
+PASS team rows match analytics/top_products
+PASS team rows match analytics/movement
+PASS team rows match analytics/ageing
+PASS team rows match reconciliation/reconciliation
+PASS team rows match reconciliation/summary
+PASS curated dashboard with 4 alerts, recovery TEST METRIC 33.33%, 3 completed orchestration runs and 5 final quality records
+Q6 uses team orchestration and latest quality rows. The published team Q6 is a separate source-level history spanning 2 runs.
