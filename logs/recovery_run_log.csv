@@ -1,0 +1,8 @@
+run_id,start_time,end_time,status,source,input_count,output_count,rejected_count,new_records,net_sales,duration_seconds,error_summary
+REC_080fd8666c6b,2026-12-28T08:35:14.278740+00:00,2026-12-28T08:35:14.395627+00:00,FAILED,orders,25000,0,0,0,,0.1168,Simulated failure after raw landing and before output generation
+REC_0c3c8e6b69c8,2026-12-28T08:35:30.087576+00:00,2026-12-28T08:35:30.304435+00:00,FAILED,orders,25000,0,0,0,,0.2167,"Resource In Use Error: connection has an unfinished result from execute(); call complete() or abort(), or fetch until a fetch returns no rows, before other work on this connection, or use a separate connection from cursor()"
+REC_f0329f2ec361,2026-12-28T08:36:24.237801+00:00,2026-12-28T08:36:24.458133+00:00,FAILED,orders,25000,0,0,0,,0.22,"Resource In Use Error: connection has an unfinished result from execute(); call complete() or abort(), or fetch until a fetch returns no rows, before other work on this connection, or use a separate connection from cursor()"
+REC_65e071e229aa,2026-12-28T08:38:24.090637+00:00,2026-12-28T08:38:24.307261+00:00,FAILED,orders,25000,0,0,0,,0.2164,Simulated failure after raw landing and before output generation
+REC_34c6369da04b,2026-12-28T08:38:31.464124+00:00,2026-12-28T08:38:31.587456+00:00,SUCCESS,orders,25000,25000,0,25000,96214869.00,0.1232,
+REC_fffdb1e7ce1f,2026-12-28T08:38:39.302678+00:00,2026-12-28T08:38:39.398465+00:00,SKIPPED,orders,25000,25000,0,0,96214869.00,0.0957,
+REC_86e2481bd909,2026-12-28T09:08:16.210679+00:00,2026-12-28T09:08:16.426446+00:00,SKIPPED,orders,25000,25000,0,0,96214869.00,0.2157,

@@ -1,0 +1,14 @@
+{
+  "run_id": "REC_f0329f2ec361",
+  "start_time": "2026-12-28T08:36:24.237801+00:00",
+  "end_time": "2026-12-28T08:36:24.458133+00:00",
+  "status": "FAILED",
+  "source": "orders",
+  "input_count": 25000,
+  "output_count": 0,
+  "rejected_count": 0,
+  "new_records": 0,
+  "net_sales": "",
+  "duration_seconds": 0.22,
+  "error_summary": "Resource In Use Error: connection has an unfinished result from execute(); call complete() or abort(), or fetch until a fetch returns no rows, before other work on this connection, or use a separate connection from cursor()"
+}

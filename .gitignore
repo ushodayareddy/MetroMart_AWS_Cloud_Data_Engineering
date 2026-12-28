@@ -236,3 +236,10 @@ metastore_db/
 derby.log
 *.duckdb
 *.duckdb.wal
+
+# MetroMart runtime data
+data/raw/source=*/
+checkpoints/*.db
+checkpoints/*.db-*
+outputs/recovery_test/
+outputs/disaster_recovery/

@@ -1,0 +1,17 @@
+{
+  "validation_type": "LOCAL_CONFIGURATION_CHECK",
+  "checks_passed": 8,
+  "checks_failed": 0,
+  "versioning": "Enabled",
+  "encryption": "aws:kms",
+  "retention_days": {
+    "raw/": 365,
+    "quarantine/": 90,
+    "curated/": 730
+  },
+  "recovery_objectives": {
+    "RTO_minutes": 30,
+    "RPO_minutes": 15
+  },
+  "aws_deployed": false
+}

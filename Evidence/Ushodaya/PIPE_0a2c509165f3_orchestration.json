@@ -1,0 +1,87 @@
+{
+  "summary": {
+    "run_id": "PIPE_0a2c509165f3",
+    "mode": "core",
+    "start_time": "2026-12-28T09:08:15.798818+00:00",
+    "end_time": "2026-12-28T09:08:17.334353+00:00",
+    "input_count": 88000,
+    "stages_executed": 7,
+    "successful_stages": 7,
+    "failed_stages": 0,
+    "duration_seconds": 1.5352,
+    "status": "SUCCESS",
+    "error_summary": ""
+  },
+  "stages": [
+    {
+      "run_id": "PIPE_0a2c509165f3",
+      "stage": "Raw_Ingestion",
+      "start_time": "2026-12-28T09:08:15.808028+00:00",
+      "end_time": "2026-12-28T09:08:15.909506+00:00",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_seconds": 0.1014,
+      "error_summary": ""
+    },
+    {
+      "run_id": "PIPE_0a2c509165f3",
+      "stage": "Incremental_Batch_1",
+      "start_time": "2026-12-28T09:08:15.909658+00:00",
+      "end_time": "2026-12-28T09:08:15.967062+00:00",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_seconds": 0.0574,
+      "error_summary": ""
+    },
+    {
+      "run_id": "PIPE_0a2c509165f3",
+      "stage": "Incremental_Batch_2",
+      "start_time": "2026-12-28T09:08:15.967190+00:00",
+      "end_time": "2026-12-28T09:08:16.007197+00:00",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_seconds": 0.04,
+      "error_summary": ""
+    },
+    {
+      "run_id": "PIPE_0a2c509165f3",
+      "stage": "Replay_Validation",
+      "start_time": "2026-12-28T09:08:16.007294+00:00",
+      "end_time": "2026-12-28T09:08:16.089136+00:00",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_seconds": 0.0818,
+      "error_summary": ""
+    },
+    {
+      "run_id": "PIPE_0a2c509165f3",
+      "stage": "Recovery_Validation",
+      "start_time": "2026-12-28T09:08:16.089249+00:00",
+      "end_time": "2026-12-28T09:08:16.436997+00:00",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_seconds": 0.3477,
+      "error_summary": ""
+    },
+    {
+      "run_id": "PIPE_0a2c509165f3",
+      "stage": "Disaster_Recovery",
+      "start_time": "2026-12-28T09:08:16.437187+00:00",
+      "end_time": "2026-12-28T09:08:16.668586+00:00",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_seconds": 0.2314,
+      "error_summary": ""
+    },
+    {
+      "run_id": "PIPE_0a2c509165f3",
+      "stage": "CloudWatch_Monitoring",
+      "start_time": "2026-12-28T09:08:16.668758+00:00",
+      "end_time": "2026-12-28T09:08:17.334177+00:00",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_seconds": 0.6654,
+      "error_summary": ""
+    }
+  ]
+}
