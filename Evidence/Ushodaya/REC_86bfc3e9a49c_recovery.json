@@ -1,0 +1,14 @@
+{
+  "run_id": "REC_86bfc3e9a49c",
+  "start_time": "2026-12-28T09:49:28.097703+00:00",
+  "end_time": "2026-12-28T09:49:28.324619+00:00",
+  "status": "SUCCESS",
+  "source": "orders",
+  "input_count": 25000,
+  "output_count": 25000,
+  "rejected_count": 0,
+  "new_records": 25000,
+  "net_sales": "96214869.00",
+  "duration_seconds": 0.2268,
+  "error_summary": ""
+}

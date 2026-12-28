@@ -1,0 +1,31 @@
+{
+  "dataset": "orders",
+  "original_columns": [
+    "order_id",
+    "customer_id",
+    "product_id",
+    "channel",
+    "order_timestamp",
+    "quantity",
+    "unit_price",
+    "discount",
+    "order_status"
+  ],
+  "normalized_columns": [
+    "order_id",
+    "customer_id",
+    "product_id",
+    "channel",
+    "order_timestamp",
+    "quantity",
+    "unit_price",
+    "discount",
+    "order_status"
+  ],
+  "missing": [],
+  "unexpected": [],
+  "duplicate_columns": false,
+  "approved_aliases": {},
+  "schema_version": "1.0",
+  "status": "PASS"
+}

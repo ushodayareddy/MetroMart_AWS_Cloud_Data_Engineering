@@ -1,0 +1,10 @@
+Mon Dec 28 08:49:57 UTC 2026
+Python 3.11.15
+No broken requirements found.
+duckdb                    2.0.1
+pandas                    3.1.2
+plotly                    7.3.0
+pyarrow                   26.0.1
+pyspark                   4.0.1
+pytest                    9.2.0
+streamlit                 1.69.0

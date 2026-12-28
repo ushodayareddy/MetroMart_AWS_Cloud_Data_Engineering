@@ -1,0 +1,25 @@
+{
+  "dataset": "inventory_events",
+  "original_columns": [
+    "event_id",
+    "product_id",
+    "event_timestamp",
+    "location_id",
+    "stock_change",
+    "event_type"
+  ],
+  "normalized_columns": [
+    "event_id",
+    "product_id",
+    "event_timestamp",
+    "location_id",
+    "stock_change",
+    "event_type"
+  ],
+  "missing": [],
+  "unexpected": [],
+  "duplicate_columns": false,
+  "approved_aliases": {},
+  "schema_version": "1.0",
+  "status": "PASS"
+}

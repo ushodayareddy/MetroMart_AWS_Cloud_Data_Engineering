@@ -1,0 +1,21 @@
+{
+  "dataset": "customers",
+  "original_columns": [
+    "customer_id",
+    "city",
+    "customer_segment",
+    "email"
+  ],
+  "normalized_columns": [
+    "customer_id",
+    "city",
+    "customer_segment",
+    "email"
+  ],
+  "missing": [],
+  "unexpected": [],
+  "duplicate_columns": false,
+  "approved_aliases": {},
+  "schema_version": "1.0",
+  "status": "PASS"
+}

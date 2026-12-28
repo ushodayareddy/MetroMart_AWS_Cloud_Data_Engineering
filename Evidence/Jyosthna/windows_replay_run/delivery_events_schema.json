@@ -1,0 +1,23 @@
+{
+  "dataset": "delivery_events",
+  "original_columns": [
+    "event_id",
+    "order_id",
+    "event_timestamp",
+    "delivery_status",
+    "location_id"
+  ],
+  "normalized_columns": [
+    "event_id",
+    "order_id",
+    "event_timestamp",
+    "delivery_status",
+    "location_id"
+  ],
+  "missing": [],
+  "unexpected": [],
+  "duplicate_columns": false,
+  "approved_aliases": {},
+  "schema_version": "1.0",
+  "status": "PASS"
+}

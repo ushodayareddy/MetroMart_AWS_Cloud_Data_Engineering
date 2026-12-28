@@ -236,3 +236,27 @@ metastore_db/
 derby.log
 *.duckdb
 *.duckdb.wal
+
+# MetroMart runtime data
+data/raw/source=*/
+checkpoints/*.db
+checkpoints/*.db-*
+outputs/recovery_test/
+outputs/disaster_recovery/
+
+# Final integrated pipeline runtime files
+checkpoints/*.json
+checkpoints/*.db
+checkpoints/*.db-*
+data/curated/*/
+data/quarantine/*/
+data/raw/source=*/
+outputs/jyosthna_generations/
+outputs/quality/jyosthna/
+outputs/orchestration/
+outputs/recovery_test/
+outputs/disaster_recovery/
+artifacts/
+*.crc
+_SUCCESS
+outputs/quality/quality_summary.csv

@@ -1,0 +1,7 @@
+source,run_id,processed_at,latest_event,total,accepted,rejected,duplicates,status,reject_pct,lag_minutes
+orders,REC_fffdb1e7ce1f,2026-12-28 08:38:39.398465+00,,25000,25000,0,,SKIPPED,0.0,
+orders,REC_34c6369da04b,2026-12-28 08:38:31.587456+00,,25000,25000,0,,SUCCESS,0.0,
+orders,REC_65e071e229aa,2026-12-28 08:38:24.307261+00,,25000,0,0,,FAILED,0.0,
+orders,REC_f0329f2ec361,2026-12-28 08:36:24.458133+00,,25000,0,0,,FAILED,0.0,
+orders,REC_0c3c8e6b69c8,2026-12-28 08:35:30.304435+00,,25000,0,0,,FAILED,0.0,
+orders,REC_080fd8666c6b,2026-12-28 08:35:14.395627+00,,25000,0,0,,FAILED,0.0,

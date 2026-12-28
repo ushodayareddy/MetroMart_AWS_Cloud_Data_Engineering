@@ -1,0 +1,56 @@
+{
+  "run_id": "RUN_9ec5328ee717",
+  "start_time": "2026-12-28T09:49:08.380052+00:00",
+  "end_time": "2026-12-28T09:49:08.442267+00:00",
+  "duration_seconds": 0.062,
+  "files_checked": 6,
+  "files_landed": 6,
+  "duplicates_skipped": 0,
+  "new_records": 88000,
+  "total_raw_records": 88000,
+  "status": "SUCCESS",
+  "files": [
+    {
+      "source": "orders",
+      "file_name": "orders_batch.csv",
+      "records": 25000,
+      "status": "LANDED",
+      "object_key": "data/raw/source=orders/ingest_date=2026-12-28/run_id=RUN_9ec5328ee717/orders_batch.csv"
+    },
+    {
+      "source": "payments",
+      "file_name": "payments_batch.csv",
+      "records": 24000,
+      "status": "LANDED",
+      "object_key": "data/raw/source=payments/ingest_date=2026-12-28/run_id=RUN_9ec5328ee717/payments_batch.csv"
+    },
+    {
+      "source": "inventory",
+      "file_name": "inventory_events.csv",
+      "records": 8000,
+      "status": "LANDED",
+      "object_key": "data/raw/source=inventory/ingest_date=2026-12-28/run_id=RUN_9ec5328ee717/inventory_events.csv"
+    },
+    {
+      "source": "deliveries",
+      "file_name": "delivery_events.csv",
+      "records": 20000,
+      "status": "LANDED",
+      "object_key": "data/raw/source=deliveries/ingest_date=2026-12-28/run_id=RUN_9ec5328ee717/delivery_events.csv"
+    },
+    {
+      "source": "customers",
+      "file_name": "customer_master.csv",
+      "records": 5000,
+      "status": "LANDED",
+      "object_key": "data/raw/source=customers/ingest_date=2026-12-28/run_id=RUN_9ec5328ee717/customer_master.csv"
+    },
+    {
+      "source": "stream",
+      "file_name": "stream_events.json",
+      "records": 6000,
+      "status": "LANDED",
+      "object_key": "data/raw/source=stream/ingest_date=2026-12-28/run_id=RUN_9ec5328ee717/stream_events.json"
+    }
+  ]
+}

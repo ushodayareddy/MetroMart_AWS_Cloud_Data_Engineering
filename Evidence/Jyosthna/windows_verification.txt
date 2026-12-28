@@ -1,0 +1,13 @@
+PASS all six input SHA-256 hashes match the team manifest
+PASS customers: 5000 rows, unique business/event keys, Snappy
+PASS orders: 28000 rows, unique business/event keys, Snappy
+PASS payments: 27000 rows, unique business/event keys, Snappy
+PASS inventory_events: 8000 rows, unique business/event keys, Snappy
+PASS delivery_events: 20000 rows, unique business/event keys, Snappy
+PASS stream_events: 6000 rows, unique business/event keys, Snappy
+PASS curated customer email excluded
+PASS required quality_summary.csv: five reconciled datasets, 88,000 accepted
+PASS exact source-to-curated net sales 96814869
+PASS reconciliation {'unmatched_payments': 10, 'unpaid_orders': 1010, 'amount_mismatch': 20, 'missing_deliveries': 8000}
+PASS 2 late records retained; baseline zero rejects and duplicate rows
+ALL INDEPENDENT BASELINE CHECKS PASSED

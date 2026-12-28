@@ -1,0 +1,16 @@
+{
+  "run_id": "DR_b6ca6d8a4c65",
+  "timestamp": "2026-12-28T10:29:02.104412+00:00",
+  "recovery_source": "data/raw/source=orders/ingest_date=2026-12-28/run_id=RUN_9ec5328ee717/orders_batch.csv",
+  "raw_checksum": "36a90e57838d8150fddf18f244f4b427870f923d9363735b03df66c064cad082",
+  "reference_count": 25000,
+  "restored_count": 25000,
+  "reference_net_sales": "96214869.00",
+  "restored_net_sales": "96214869.00",
+  "row_differences": 0,
+  "local_recovery_seconds": 0.1276,
+  "target_rto_minutes": 30,
+  "target_rpo_minutes": 15,
+  "scope": "Local orders dataset reconstruction",
+  "status": "SUCCESS"
+}
