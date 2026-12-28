@@ -1,0 +1,16 @@
+{
+  "contract_version": "1.1",
+  "timezone": "UTC",
+  "watermark_minutes": 15,
+  "lookback_hours": 24,
+  "money_precision": 18,
+  "money_scale": 2,
+  "datasets": {
+    "customers": {"file":"customer_master.csv","key":"customer_id","fields":{"customer_id":"string","city":"string","customer_segment":"string","email":"string"},"sensitive":["email"],"optional":["email"]},
+    "orders": {"file":"orders_batch.csv","key":"order_id","timestamp":"order_timestamp","fields":{"order_id":"string","customer_id":"string","product_id":"string","channel":"string","order_timestamp":"timestamp","quantity":"integer","unit_price":"money","discount":"money","order_status":"string"},"enums":{"channel":["WEB","MOBILE","STORE"],"order_status":["CONFIRMED","PENDING","CANCELLED","COMPLETED","SHIPPED","DELIVERED","RETURNED"]},"aliases":{"qty":"quantity"},"alias_version":"2.0"},
+    "payments": {"file":"payments_batch.csv","key":"payment_id","timestamp":"payment_timestamp","fields":{"payment_id":"string","order_id":"string","payment_timestamp":"timestamp","payment_amount":"money","payment_status":"string","payment_method":"string"},"enums":{"payment_status":["SUCCESS","FAILED","PENDING","REFUNDED"],"payment_method":["UPI","CARD","CASH","NET_BANKING","WALLET","COD"]}},
+    "inventory_events": {"file":"inventory_events.csv","key":"event_id","timestamp":"event_timestamp","fields":{"event_id":"string","product_id":"string","event_timestamp":"timestamp","location_id":"string","stock_change":"integer","event_type":"string"},"enums":{"event_type":["IN","OUT"]}},
+    "delivery_events": {"file":"delivery_events.csv","key":"event_id","timestamp":"event_timestamp","fields":{"event_id":"string","order_id":"string","event_timestamp":"timestamp","delivery_status":"string","location_id":"string"},"enums":{"delivery_status":["DELIVERED","IN_TRANSIT","PENDING","DISPATCHED","FAILED","CANCELLED","RETURNED"]}}
+  },
+  "stream": {"file":"stream_events.json","format":"ndjson","required":["event_id","event_type","event_time","ingestion_time","payload"],"types":{"order":"orders","payment":"payments"}}
+}
