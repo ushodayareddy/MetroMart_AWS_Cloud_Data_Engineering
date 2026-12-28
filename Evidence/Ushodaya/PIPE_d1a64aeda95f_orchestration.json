@@ -1,0 +1,147 @@
+{
+  "summary": {
+    "run_id": "PIPE_d1a64aeda95f",
+    "mode": "full",
+    "start_time": "2026-12-28T10:47:40.847240+00:00",
+    "end_time": "2026-12-28T10:48:01.622036+00:00",
+    "input_count": 88000,
+    "stages_executed": 13,
+    "successful_stages": 13,
+    "failed_stages": 0,
+    "duration_seconds": 20.7744,
+    "status": "SUCCESS",
+    "error_summary": ""
+  },
+  "stages": [
+    {
+      "run_id": "PIPE_d1a64aeda95f",
+      "stage": "Raw_Ingestion",
+      "start_time": "2026-12-28T10:47:40.856643+00:00",
+      "end_time": "2026-12-28T10:47:40.956845+00:00",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_seconds": 0.1002,
+      "error_summary": ""
+    },
+    {
+      "run_id": "PIPE_d1a64aeda95f",
+      "stage": "Spark_Transformation",
+      "start_time": "2026-12-28T10:47:40.957471+00:00",
+      "end_time": "2026-12-28T10:47:59.197494+00:00",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_seconds": 18.2399,
+      "error_summary": ""
+    },
+    {
+      "run_id": "PIPE_d1a64aeda95f",
+      "stage": "Verify_Parquet",
+      "start_time": "2026-12-28T10:47:59.198123+00:00",
+      "end_time": "2026-12-28T10:48:00.048018+00:00",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_seconds": 0.8499,
+      "error_summary": ""
+    },
+    {
+      "run_id": "PIPE_d1a64aeda95f",
+      "stage": "Source_Run_Log",
+      "start_time": "2026-12-28T10:48:00.048186+00:00",
+      "end_time": "2026-12-28T10:48:00.075462+00:00",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_seconds": 0.0273,
+      "error_summary": ""
+    },
+    {
+      "run_id": "PIPE_d1a64aeda95f",
+      "stage": "Incremental_Batch_1",
+      "start_time": "2026-12-28T10:48:00.075578+00:00",
+      "end_time": "2026-12-28T10:48:00.115993+00:00",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_seconds": 0.0404,
+      "error_summary": ""
+    },
+    {
+      "run_id": "PIPE_d1a64aeda95f",
+      "stage": "Incremental_Batch_2",
+      "start_time": "2026-12-28T10:48:00.116101+00:00",
+      "end_time": "2026-12-28T10:48:00.150463+00:00",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_seconds": 0.0343,
+      "error_summary": ""
+    },
+    {
+      "run_id": "PIPE_d1a64aeda95f",
+      "stage": "Replay_Validation",
+      "start_time": "2026-12-28T10:48:00.150591+00:00",
+      "end_time": "2026-12-28T10:48:00.227138+00:00",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_seconds": 0.0765,
+      "error_summary": ""
+    },
+    {
+      "run_id": "PIPE_d1a64aeda95f",
+      "stage": "Recovery_Validation",
+      "start_time": "2026-12-28T10:48:00.227251+00:00",
+      "end_time": "2026-12-28T10:48:00.514407+00:00",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_seconds": 0.2871,
+      "error_summary": ""
+    },
+    {
+      "run_id": "PIPE_d1a64aeda95f",
+      "stage": "Disaster_Recovery",
+      "start_time": "2026-12-28T10:48:00.514520+00:00",
+      "end_time": "2026-12-28T10:48:00.723789+00:00",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_seconds": 0.2093,
+      "error_summary": ""
+    },
+    {
+      "run_id": "PIPE_d1a64aeda95f",
+      "stage": "CloudWatch_Monitoring",
+      "start_time": "2026-12-28T10:48:00.723953+00:00",
+      "end_time": "2026-12-28T10:48:01.041807+00:00",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_seconds": 0.3178,
+      "error_summary": ""
+    },
+    {
+      "run_id": "PIPE_d1a64aeda95f",
+      "stage": "IAM_Simulation",
+      "start_time": "2026-12-28T10:48:01.041976+00:00",
+      "end_time": "2026-12-28T10:48:01.074334+00:00",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_seconds": 0.0323,
+      "error_summary": ""
+    },
+    {
+      "run_id": "PIPE_d1a64aeda95f",
+      "stage": "Curated_Analytics",
+      "start_time": "2026-12-28T10:48:01.074451+00:00",
+      "end_time": "2026-12-28T10:48:01.594461+00:00",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_seconds": 0.52,
+      "error_summary": ""
+    },
+    {
+      "run_id": "PIPE_d1a64aeda95f",
+      "stage": "Acceptance",
+      "start_time": "2026-12-28T10:48:01.594622+00:00",
+      "end_time": "2026-12-28T10:48:01.621894+00:00",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_seconds": 0.0273,
+      "error_summary": ""
+    }
+  ]
+}

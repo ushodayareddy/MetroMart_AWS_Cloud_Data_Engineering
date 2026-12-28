@@ -68,7 +68,7 @@
       }
     },
     "runs": {
-      "rows": 10,
+      "rows": 6,
       "schema": {
         "source": "VARCHAR",
         "run_id": "VARCHAR",
@@ -97,7 +97,8 @@
     }
   },
   "missing": [],
-  "utc": "2026-12-28T09:50:29.856795+00:00",
+  "run_log": "logs/orchestration_run_log.csv",
+  "utc": "2026-12-28T10:55:08.718562+00:00",
   "kpis": {
     "net_sales": "96814869.00",
     "orders": 28000,
@@ -133,11 +134,11 @@
     "csv_bytes": 2174244,
     "day": "2026-12-01",
     "csv": {
-      "median_ms": 32.223,
+      "median_ms": 31.586,
       "net": "4665555.00"
     },
     "parquet": {
-      "median_ms": 1.721,
+      "median_ms": 1.552,
       "net": "4665555.00"
     }
   },

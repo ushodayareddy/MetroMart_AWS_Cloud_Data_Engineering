@@ -1,0 +1,17 @@
+{
+  "run_id": "INC_dc63b9897abb",
+  "batch": "1",
+  "previous_checkpoint": 6000,
+  "current_checkpoint": 6000,
+  "events_scanned": 0,
+  "new_events": 0,
+  "duplicates_skipped": 0,
+  "late_events_processed": 0,
+  "late_event_ids": [],
+  "deferred_events": 0,
+  "total_unique_events": 6000,
+  "total_late_events": 2,
+  "watermark": "2026-12-22T16:24:45+00:00",
+  "affected_hours": [],
+  "hourly_reconciliation": "PASSED"
+}

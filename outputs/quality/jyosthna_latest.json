@@ -1,7 +1,7 @@
 {
-  "run_id": "20261228T095008-37236c1d",
-  "started": "2026-12-28T09:50:08.610761+00:00",
-  "ended": "2026-12-28T09:50:25.835641+00:00",
+  "run_id": "20261228T104741-42017531",
+  "started": "2026-12-28T10:47:41.137538+00:00",
+  "ended": "2026-12-28T10:47:57.650221+00:00",
   "status": "PASS",
   "execution_mode": "LOCAL_AWS_EQUIVALENT",
   "quality": [
@@ -216,7 +216,7 @@
   "discount": "627191.00",
   "net_amount": "96814869.00",
   "curated_path": "data/curated",
-  "generation_path": "outputs/jyosthna_generations/20261228T095008-37236c1d",
+  "generation_path": "outputs/jyosthna_generations/20261228T104741-42017531",
   "curated_datasets": {
     "customers": "customers",
     "orders": "orders",
@@ -226,7 +226,7 @@
     "stream_events": "stream_events",
     "event_windows_5min": "event_windows_5min"
   },
-  "quarantine_path": "data/quarantine/jyosthna/20261228T095008-37236c1d",
+  "quarantine_path": "data/quarantine/jyosthna/20261228T104741-42017531",
   "input_hashes": {
     "customer_master.csv": "b621ef9b446ec78c285ed6b69458cc994a92b0be60d1923acd9db434a7c6f6e0",
     "orders_batch.csv": "36a90e57838d8150fddf18f244f4b427870f923d9363735b03df66c064cad082",
