@@ -1,0 +1,11 @@
+2026-12-28T09:32:41.916205+00:00
+Local Streamlit AppTest with team simulation exports from ca9c3b93c1847cdfbe8b53a6fe2aac38c021bcf1
+outputs/monitoring/cloudwatch_alerts.csv 4 rows, exact byte match
+outputs/monitoring/monitoring_metrics.csv 15 rows, exact byte match
+Curated Parquet (curated data missing) PASS {'Recovery success · TEST METRIC': '20.00%', 'Stream events': '6,000', 'Latency breaches': '2', 'Stream age': '136.48 h'}
+Operational alerts 4 {'WARNING': 3, 'CRITICAL': 1}
+Batch + stream preview  PASS {'Recovery success · TEST METRIC': '20.00%', 'Stream events': '6,000', 'Latency breaches': '2', 'Stream age': '136.48 h'}
+Operational alerts 4 {'WARNING': 3, 'CRITICAL': 1}
+Batch preview  PASS {'Recovery success · TEST METRIC': '20.00%', 'Stream events': '6,000', 'Latency breaches': '2', 'Stream age': '136.48 h'}
+Operational alerts 4 {'WARNING': 3, 'CRITICAL': 1}
+No live CloudWatch API calls. This is a recovery test with deliberately injected failures.
