@@ -52,8 +52,12 @@ def download(db, view):
 
 def page(db):
     if mode != "curated":
-        st.caption("PREVIEW   /   Synthetic inputs only. Operational figures come from recovery tests. Final team outputs pending.")
+        st.caption("PREVIEW   /   Synthetic inputs only. Operational figures come from recovery tests. Choose Curated Parquet for team results.")
     info = register(db, mode=mode)
+    run_scope = "Pipeline runs"
+    if info.get("run_log"):
+        modes = db.execute("select distinct source from runs order by source").fetchall()
+        run_scope = "Logged runs only · " + ", ".join(r[0] for r in modes)
     if mode == "curated" and info["missing"]:
         st.warning("Missing operational inputs — " + ", ".join(info["missing"]))
     limits = db.execute("select min(sale_date), max(sale_date) from sales").fetchone()
@@ -102,7 +106,7 @@ def page(db):
                          x="sales", y="channel", color="channel", orientation="h",
                          color_discrete_sequence=colors, text_auto=".3s"), 240)
         st.caption("GLOBAL   /   Master customers and orphan payments · " +
-                   ("Recovery TEST METRIC · intentional failures, skips excluded" if mode != "curated" else "Pipeline runs"))
+                   ("Recovery TEST METRIC · intentional failures, skips excluded" if mode != "curated" else run_scope))
         cards([("Customers", "customers"), ("Unmatched payments", "unmatched"),
                ("Rejected records", "rejection_pct"), ("Recovery · TEST METRIC" if mode != "curated" else "Run success", "success_pct")])
     with tabs[1]:
@@ -139,6 +143,8 @@ def page(db):
     with tabs[4]:
         monitoring.show()
         st.subheader("Recovery test history" if mode != "curated" else "Pipeline history")
+        if info.get("run_log"):
+            st.caption(run_scope + ". Dataset PASS indicates quality checks. Run success counts only execution statuses.")
         st.caption("All runs · Lag requires a run-specific event timestamp. Blank means unknown. Skipped runs do not count toward success.")
         st.dataframe(query("select source,run_id,status,processed_at,total,accepted,rejected,reject_pct,lag_minutes,latest_event,duplicates from freshness"), hide_index=True)
         download(db, "freshness")
