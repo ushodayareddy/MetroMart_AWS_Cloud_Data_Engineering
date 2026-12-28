@@ -1,0 +1,171 @@
+{
+  "mode": "batch",
+  "tables": {
+    "orders": {
+      "rows": 25000,
+      "schema": {
+        "order_id": "VARCHAR",
+        "customer_id": "VARCHAR",
+        "product_id": "VARCHAR",
+        "channel": "VARCHAR",
+        "order_timestamp": "TIMESTAMP WITH TIME ZONE",
+        "quantity": "BIGINT",
+        "unit_price": "DECIMAL(18,2)",
+        "discount": "DECIMAL(18,2)",
+        "order_status": "VARCHAR"
+      }
+    },
+    "payments": {
+      "rows": 24000,
+      "schema": {
+        "payment_id": "VARCHAR",
+        "order_id": "VARCHAR",
+        "payment_timestamp": "TIMESTAMP WITH TIME ZONE",
+        "payment_amount": "DECIMAL(18,2)",
+        "payment_status": "VARCHAR"
+      }
+    },
+    "customers": {
+      "rows": 5000,
+      "schema": {
+        "customer_id": "VARCHAR",
+        "city": "VARCHAR"
+      }
+    },
+    "inventory": {
+      "rows": 8000,
+      "schema": {
+        "event_id": "VARCHAR",
+        "product_id": "VARCHAR",
+        "event_timestamp": "TIMESTAMP WITH TIME ZONE",
+        "location_id": "VARCHAR",
+        "stock_change": "BIGINT",
+        "event_type": "VARCHAR"
+      }
+    },
+    "deliveries": {
+      "rows": 20000,
+      "schema": {
+        "event_id": "VARCHAR",
+        "order_id": "VARCHAR",
+        "event_timestamp": "TIMESTAMP WITH TIME ZONE",
+        "delivery_status": "VARCHAR",
+        "location_id": "VARCHAR"
+      }
+    },
+    "quality": {
+      "rows": 0,
+      "schema": {
+        "source": "VARCHAR",
+        "run_id": "VARCHAR",
+        "processed_at": "TIMESTAMP WITH TIME ZONE",
+        "latest_event": "TIMESTAMP WITH TIME ZONE",
+        "total": "BIGINT",
+        "accepted": "BIGINT",
+        "rejected": "BIGINT",
+        "duplicates": "BIGINT",
+        "status": "VARCHAR"
+      }
+    },
+    "runs": {
+      "rows": 6,
+      "schema": {
+        "source": "VARCHAR",
+        "run_id": "VARCHAR",
+        "processed_at": "TIMESTAMP WITH TIME ZONE",
+        "latest_event": "TIMESTAMP WITH TIME ZONE",
+        "total": "BIGINT",
+        "accepted": "BIGINT",
+        "rejected": "BIGINT",
+        "duplicates": "BIGINT",
+        "status": "VARCHAR"
+      }
+    },
+    "sales": {
+      "rows": 25000,
+      "schema": {
+        "order_id": "VARCHAR",
+        "product_id": "VARCHAR",
+        "channel": "VARCHAR",
+        "order_timestamp": "TIMESTAMP WITH TIME ZONE",
+        "sale_date": "DATE",
+        "city": "VARCHAR",
+        "quantity": "BIGINT",
+        "gross": "DECIMAL(37,2)",
+        "net": "DECIMAL(38,2)"
+      }
+    }
+  },
+  "missing": [
+    "quality"
+  ],
+  "source_counts": {
+    "orders_batch.csv": 25000,
+    "payments_batch.csv": 24000,
+    "inventory_events.csv": 8000,
+    "delivery_events.csv": 20000,
+    "customer_master.csv": 5000,
+    "stream_events.json": 6000
+  },
+  "utc": "2026-12-28T08:49:56.870102+00:00",
+  "kpis": {
+    "net_sales": "96214869.00",
+    "orders": 25000,
+    "customers": 5000,
+    "unpaid": 1010,
+    "unmatched": 10,
+    "mismatches": 20,
+    "missing": 5000,
+    "rejection_pct": 0.0,
+    "success_pct": 20.0
+  },
+  "experiment": {
+    "all_days": {
+      "files": 20,
+      "partitions": 20,
+      "bytes": 446557,
+      "min_bytes": 21422,
+      "median_bytes": 22267.0,
+      "mean_bytes": 22328,
+      "max_bytes": 23193,
+      "below_1_MiB": 20
+    },
+    "matching_day": {
+      "files": 1,
+      "partitions": 1,
+      "bytes": 22312,
+      "min_bytes": 22312,
+      "median_bytes": 22312,
+      "mean_bytes": 22312,
+      "max_bytes": 22312,
+      "below_1_MiB": 1
+    },
+    "csv_bytes": 1950369,
+    "day": "2026-12-01",
+    "csv": {
+      "median_ms": 37.53,
+      "net": "4665555.00"
+    },
+    "parquet": {
+      "median_ms": 2.065,
+      "net": "4665555.00"
+    }
+  },
+  "curated_files": {
+    "orders": {
+      "files": 0
+    },
+    "payments": {
+      "files": 0
+    },
+    "customers": {
+      "files": 0
+    },
+    "inventory": {
+      "files": 0
+    },
+    "deliveries": {
+      "files": 0
+    }
+  }
+}
